@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книги А. Б. Донченка</title>
+<meta name="claude:search" content="Сайт-бібліотека з мемуарами й повістю одного автора для читання онлайн. Головна сторінка з великою родинною фотографією, полицею книг з обкладинками, шляхом родини за роками й коротко про автора; читалка з розворотами, змістом і пошуком. Схоже на особистий сайт письменника чи родинний архів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,650;1,7..72,400&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161e);--ink:light-dark(#17202b,#e9edf2);--mut:light-dark(#566170,#a2acb8);
+--sky:light-dark(#d9e6f0,#1b2a3a);--red:light-dark(#c2362f,#f0776d);--line:light-dark(#dfe5ec,#2a3644);--card:light-dark(#f5f8fb,#16202b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{border-top:6px solid var(--red)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px;font:600 15px Manrope,system-ui,sans-serif}
+header .me{font-weight:700;text-decoration:none;font-size:16px}
+header nav{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+header nav a{text-decoration:none;color:var(--mut)}
+header nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:2px}
+.lang a{padding:6px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.lang a[aria-current]{background:var(--ink);color:var(--bg)}
+.hero{background:var(--sky)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(32px,6vw,72px)}
+.kick{font:600 15px Manrope,sans-serif;color:var(--red);margin:0 0 12px}
+.auc{display:flex;align-items:center;gap:16px;margin:0 0 22px;text-decoration:none;color:inherit}.auc img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid #fff;box-shadow:0 6px 18px #17202b2e;flex:none}.auc b{display:block;font:650 19px/1.25 Literata,serif}.auc span{font:500 14px/1.4 Manrope,sans-serif;color:var(--mut)}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin:0 0 20px;font-weight:650;letter-spacing:-.01em}
+.hero p.lead{max-width:32em;margin:0 0 28px;color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 15px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+figure.ph{margin:0;background:#fff;padding:12px 12px 14px;box-shadow:0 18px 40px -18px #17202b66;transform:rotate(1.2deg);max-width:620px;justify-self:end}
+figure.ph img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+figure.ph figcaption{font:italic 14px/1.4 Literata,serif;color:#566170;margin-top:10px}
+section{padding-block:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px;font-weight:650}
+.sub{color:var(--mut);max-width:44em;margin:0 0 32px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 24px}
+.bk{text-decoration:none;display:block}
+.bk img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:inset 4px 0 0 #0002,0 10px 24px -12px #17202b80;transition:transform .2s}
+.bk:hover img{transform:translateY(-4px)}
+.bk b{display:block;font-size:19px;line-height:1.25;margin-top:14px}
+.bk span{display:block;font:500 14px/1.45 Manrope,sans-serif;color:var(--mut);margin-top:4px}
+.bk small{display:block;font:600 12px Manrope,sans-serif;color:var(--red);margin-top:6px}
+.road{background:var(--card);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;position:relative}
+.steps li{padding:22px 14px 0 0;border-top:3px solid var(--sky);position:relative}
+.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--card)}
+.steps b{display:block;font:700 22px Manrope,sans-serif}
+.steps span{display:block;font-size:15px;line-height:1.4;color:var(--mut);margin-top:4px}
+.about .w{display:grid;grid-template-columns:200px minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:start}
+.about figure.au{margin:6px 0 0}.about figure.au img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px #17202b26;border:6px solid #fff}
+.about p{max-width:40em;margin:0 0 14px}
+.about aside{font:500 14px/1.5 Manrope,sans-serif;color:var(--mut);border-left:3px solid var(--red);padding-left:16px;align-self:start}
+footer{background:var(--ink);color:var(--bg);font:500 14px Manrope,sans-serif}
+footer .w{padding-block:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}figure.ph{justify-self:center;transform:none}.about .w{grid-template-columns:minmax(0,1fr)}.about figure.au{max-width:220px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.bk img{transition:none}}
+</style>
+<style>
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{background:url(img/mock/bg-1.svg) center/cover;position:relative}
+.hero>.w>div:first-child{background:light-dark(#ffffffd9,#10161ed9);backdrop-filter:blur(3px);padding:clamp(18px,3vw,34px);border-radius:14px}
+.parts-h{padding-block:clamp(40px,6vw,72px) 8px}.parts-h h2{font:650 clamp(30px,4vw,44px)/1.15 Literata,serif;margin:0 0 6px}.parts-h p{color:var(--mut);margin:0}
+.band{background:var(--bg) center/cover;background-image:var(--bg);padding-block:clamp(40px,8vw,110px)}
+.band .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center;max-width:620px;background:light-dark(#ffffffdb,#10161edb);backdrop-filter:blur(3px);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 16px 40px #17202b1f}
+.band:nth-of-type(even) .card{margin-left:auto}
+.band h3{font:650 clamp(24px,3vw,32px)/1.2 Literata,serif;margin:0 0 8px}.band p{margin:0 0 16px}
+.band .cv{width:150px;border-radius:6px;box-shadow:0 10px 24px #17202b40;transition:transform .35s}.band .card:hover .cv{transform:translateY(-6px) rotate(-1.5deg)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font:700 15px Manrope,sans-serif}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mini{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:light-dark(#ffffffdb,#10161edb);backdrop-filter:blur(3px);border-radius:14px;padding:16px}
+.mini img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 10px 24px #17202b33;transition:transform .35s}.mini:hover img{transform:translateY(-6px)}
+.mini b{font:650 18px/1.3 Literata,serif}.mini span{color:var(--mut);font:500 14px Manrope,sans-serif}
+.road2{padding-block:clamp(48px,7vw,90px)}.road2 h2{font:650 clamp(30px,4vw,44px)/1.15 Literata,serif;margin:0 0 6px}.road2 .sub{color:var(--mut);margin:0 0 22px}
+.map{background:light-dark(#f4efe4,#1a2028);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.water ellipse{fill:light-dark(#c9dbe6,#22384a)}.rivers path{fill:none;stroke:light-dark(#a9c4d6,#2d4a60);stroke-width:3;stroke-linecap:round}
+.names text{font:italic 500 17px Literata,serif;fill:light-dark(#8b98a3,#6f7e8b)}
+#route{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--p,0)))}
+.pin circle{fill:light-dark(#fff,#10161e);stroke:var(--red);stroke-width:4;transition:r .2s}.pin text{font:600 19px Manrope,sans-serif;fill:var(--ink)}.pin .yr{fill:var(--red);font-weight:800}
+.pin{opacity:0;transition:opacity .5s}.pin.on{opacity:1}.pin:hover circle,.pin:focus circle{r:13}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media (max-width:720px){.band .card{grid-template-columns:92px minmax(0,1fr);gap:16px}.band .cv{width:92px}.trio{grid-template-columns:1fr 1fr 1fr;gap:10px}.mini{padding:8px}.mini b{font-size:14px}.mini span{display:none}.map{overflow-x:auto}.map svg{width:900px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pin{opacity:1}#route{stroke-dashoffset:0}}
+.mocknote{background:#17202b;color:#fff;font:600 14px Manrope,sans-serif;text-align:center;padding:8px 12px}
+</style></head><body><div class="mocknote">Макет нового дизайну · тло тимчасове, його замінять ваші акварелі</div><header><div class="w"><a class="me" href="index.html">А. Б. Донченко</a><nav><a href="#books">Книги</a><a href="#road">Шлях</a><a href="#about">Про автора</a><span class="lang"><a href="index.html" lang="uk" aria-current="page">УКР</a><a href="ru.html" lang="ru">РУС</a><a href="nl.html" lang="nl">NL</a></span></nav></div></header>
+<div class="hero"><div class="w">
+  <div>
+    <a class="auc" href="#about"><img src="img/author.jpg" alt="" width="448" height="560"><div><b>Олександр Борисович Донченко</b><span>Автор · нар. 1941, Омська область</span></div></a>
+    <p class="kick">Спогади А. Б. Донченка</p>
+    <h1>Історія щасливого життя</h1>
+    <p class="lead">Дитинство в Омській області, армія, завод у Новосибірську, переїзд на Київщину, робота в Іраку й на Півночі. Чесна розповідь про звичайне і щасливе життя. Читайте онлайн, з телефону чи комп’ютера.</p>
+    <div class="btns"><a class="btn pri" href="chytaty-uk-1.html">Почати читати</a><a class="btn" href="#books">Усі книги</a></div>
+  </div>
+  <figure class="ph"><img src="img/photo-06.jpg" alt="Сім’я Донченків: мама, бабуся з онукою Ніною, автор і батько." width="712" height="537"><figcaption>Сім’я Донченків: мама, бабуся з онукою Ніною, автор і батько.</figcaption></figure>
+</div></div>
+<section id="books" class="parts-h"><div class="w"><h2 class="reveal">Чотири частини одного життя</h2><p class="reveal">Кожна частина має свій пейзаж: степ, Новосибірськ, Євфрат, Дніпро.</p></div></section><article class="band reveal" style="--bg:url(img/mock/bg-1.svg)"><div class="w"><div class="card">
+<img class="cv" src="img/cover-1uk.jpg" alt="" loading="lazy"><div><p class="kick">Частина перша</p><h3>Історія щасливого життя</h3><p>Дитинство в Омській області, школа, армія.</p>
+<a class="btn" href="chytaty-uk-1.html">Читати</a></div></div></div></article><article class="band reveal" style="--bg:url(img/mock/bg-2.svg)"><div class="w"><div class="card">
+<img class="cv" src="img/cover-2uk.jpg" alt="" loading="lazy"><div><p class="kick">Частина друга</p><h3>Початок трудового шляху</h3><p>Новосибірськ, завод, навчання, родина.</p>
+<a class="btn" href="chytaty-uk-2.html">Читати</a></div></div></div></article><article class="band reveal" style="--bg:url(img/mock/bg-3.svg)"><div class="w"><div class="card">
+<img class="cv" src="img/cover-3uk.jpg" alt="" loading="lazy"><div><p class="kick">Частина третя</p><h3>Шлях на батьківщину предків</h3><p>Переїзд до Києва, Трипілля, робота в Іраку.</p>
+<a class="btn" href="chytaty-uk-3.html">Читати</a></div></div></div></article><article class="band reveal" style="--bg:url(img/mock/bg-4.svg)"><div class="w"><div class="card">
+<img class="cv" src="img/cover-4uk.jpg" alt="" loading="lazy"><div><p class="kick">Частина четверта</p><h3>Повернення додому</h3><p>Північ, роки змін, своя справа в селі.</p>
+<a class="btn" href="chytaty-uk-4.html">Читати</a></div></div></div></article><article class="band reveal" style="--bg:url(img/mock/bg-5.svg)"><div class="w"><div class="trio">
+<a class="mini" href="chytaty-uk-7.html"><img src="img/cover-7uk.jpg" alt="" loading="lazy"><b>Пам’ять про друга</b><span>Повість · Київ, 2023</span></a><a class="mini" href="chytaty-uk-8.html"><img src="img/cover-8uk.jpg" alt="" loading="lazy"><b>Оповідання. Том 1</b><span>16 оповідань</span></a><a class="mini" href="chytaty-uk-9.html"><img src="img/cover-9uk.jpg" alt="" loading="lazy"><b>Оповідання. Том 2</b><span>2 оповідання</span></a>
+</div></div></article><section id="road" class="road2"><div class="w"><h2 class="reveal">Шлях родини</h2>
+<p class="sub reveal">Лінія малюється, поки ви гортаєте сторінку. Натисніть на місто, щоб відкрити частину книги про нього. На телефоні карту можна гортати вбік.</p>
+<div class="map reveal"><svg viewBox="-130 10 1320 800" role="img" aria-label="Карта шляху родини">
+<g class="water"><ellipse cx="144" cy="522" rx="95" ry="48" transform="rotate(-8 144 522)"/><ellipse cx="389" cy="551" rx="40" ry="110" transform="rotate(8 389 551)"/><ellipse cx="68" cy="723" rx="160" ry="26" transform="rotate(0 68 723)"/></g><g class="rivers"><path d="M84 294 L85 345 L106 380 L129 416 L114 439"/><path d="M896 306 L881 233 L866 172 L805 98 L684 86 L638 24"/><path d="M729 208 L735 233 L684 294"/><path d="M661 152 L623 167 L577 172"/><path d="M289 698 L293 762 L319 808 L342 840"/><path d="M213 649 L266 735 L296 801"/></g><g class="names"><text x="167" y="514">Чорне море</text><text x="395" y="490">Каспій</text><text x="532" y="61">Західний Сибір</text><text x="122" y="272">Дніпро</text><text x="890" y="296">Об</text><text x="327" y="826">Євфрат</text></g>
+<path id="route" d="M76 366 Q408 351 718 233 Q677 192 626 167 Q772 229 931 243 Q906 234 880 233 Q475 223 88 341 Q157 569 295 764 Q603 452 797 59 Q420 143 88 341"/><a href="chytaty-uk-1.html" class="pin" style="--i:0"><circle cx="76" cy="366" r="9"/><text x="76" y="400" text-anchor="middle"><tspan class="yr">1907</tspan> Ковшевате</text></a><a href="chytaty-uk-1.html" class="pin" style="--i:1"><circle cx="718" cy="233" r="9"/><text x="702" y="238" text-anchor="end"><tspan class="yr">1941</tspan> Омська область</text></a><a href="chytaty-uk-1.html" class="pin" style="--i:2"><circle cx="626" cy="167" r="9"/><text x="610" y="172" text-anchor="end"><tspan class="yr">1957</tspan> Нижня Тавда</text></a><a href="chytaty-uk-1.html" class="pin" style="--i:3"><circle cx="931" cy="243" r="9"/><text x="947" y="248" text-anchor="start"><tspan class="yr">1958</tspan> Полисаєво</text></a><a href="chytaty-uk-2.html" class="pin" style="--i:4"><circle cx="880" cy="233" r="9"/><text x="880" y="267" text-anchor="middle"><tspan class="yr">1960</tspan> Новосибірськ</text></a><a href="chytaty-uk-3.html" class="pin" style="--i:5"><circle cx="88" cy="341" r="9"/><text x="88" y="323" text-anchor="middle"><tspan class="yr">1975</tspan> Київщина</text></a><a href="chytaty-uk-3.html" class="pin" style="--i:6"><circle cx="295" cy="764" r="9"/><text x="311" y="769" text-anchor="start"><tspan class="yr"></tspan>Ірак</text></a><a href="chytaty-uk-4.html" class="pin" style="--i:7"><circle cx="797" cy="59" r="9"/><text x="813" y="64" text-anchor="start"><tspan class="yr">1988</tspan> Радужний</text></a></svg></div></div></section><section id="about" class="about"><div class="w">
+  <figure class="au"><img src="img/author.jpg" alt="Олександр Борисович Донченко" width="448" height="560"></figure>
+  <div><h2>Про автора</h2><p>Олександр Борисович Донченко народився 1 червня 1941 року в Любинському районі Омської області. Його батько, Борис Іванович, родом з Ковшеватого на Київщині, у 1924 році поїхав до Сибіру. Син повернувся майже на те саме місце через півстоліття.</p><p>Інженер, усе життя працював на виробництві: Новосибірськ, Київ, Ірак, Північ, потім власна справа в селі. Живе в Києві.</p></div>
+  <aside>Книги подано в українському перекладі з вичитаної російської редакції 2026 року, з фотографіями з родинного архіву. Оригінал російською — у версії РУС.</aside>
+</div></section><footer><div class="w"><span>© А. Б. Донченко. Тексти публікуються з дозволу автора.</span><span class="lang" style="border-color:#ffffff33"><a href="index.html" lang="uk" aria-current="page">УКР</a><a href="ru.html" lang="ru">РУС</a><a href="nl.html" lang="nl">NL</a></span></div></footer><script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+var r=document.getElementById('route'),map=document.querySelector('.map'),pins=[].slice.call(document.querySelectorAll('.pin'));
+var L=r.getTotalLength();r.style.setProperty('--len',L);
+var marks=pins.map(function(p){var c=p.querySelector('circle'),x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),best=0,bd=1e9;for(var t=0;t<=L;t+=L/400){var q=r.getPointAtLength(t),dd=(q.x-x)*(q.x-x)+(q.y-y)*(q.y-y);if(dd<bd){bd=dd;best=t}}return best/L});
+function up(){var b=map.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*0.85-b.top)/(b.height*0.9)));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=1;r.style.setProperty('--p',p);pins.forEach(function(el,i){el.classList.toggle('on',p>=marks[i]-0.02)})}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();})();
+</script></body></html>
