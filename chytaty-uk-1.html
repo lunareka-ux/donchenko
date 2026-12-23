@@ -904,4 +904,14 @@ addEventListener('resize',function(){if(!bx.hidden){clamp();apply();}});
 addEventListener('keydown',function(e){if(bx.hidden)return;e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close();}
  else if(e.key==='+'||e.key==='='){zoomAt(s*1.5,bx.clientWidth/2,bx.clientHeight/2);}else if(e.key==='-'){zoomAt(s/1.5,bx.clientWidth/2,bx.clientHeight/2);}},true);
 })();
+/* preload all photos so page counts are measured with real image sizes; re-layout once they are in */
+(function(){
+ try{var d=document.getElementById('k365rd-data');if(!d)return;var t=d.textContent,seen={},list=[],re=/img\\?\/(photo-\d+\.jpg)/g,m;
+  while((m=re.exec(t))){if(!seen[m[1]]){seen[m[1]]=1;list.push('img/'+m[1]);}}
+  if(!list.length)return;var left=list.length,late=false;
+  function done(){if(--left>0)return;if(late)dispatchEvent(new Event('resize'));}
+  list.forEach(function(u){var i=new Image();i.onload=i.onerror=done;i.src=u;if(i.complete)setTimeout(done,0);});
+  addEventListener('load',function(){if(left>0)late=true;else dispatchEvent(new Event('resize'));});
+ }catch(_){}
+})();
 </script></body></html>
