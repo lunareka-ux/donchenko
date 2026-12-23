@@ -915,4 +915,4 @@ addEventListener('keydown',function(e){if(bx.hidden)return;e.stopPropagation();i
   addEventListener('load',function(){if(left>0)late=true;else dispatchEvent(new Event('resize'));});
  }catch(_){}
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>

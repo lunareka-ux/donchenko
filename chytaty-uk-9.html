@@ -833,4 +833,4 @@ b.addEventListener('click',open);
 var mo=new MutationObserver(function(){clearTimeout(moT);moT=setTimeout(function(){if(S.re)markAll();},40);});
 [$('#pages'),$('#read')].forEach(function(n){if(n)mo.observe(n,{childList:true});});
 window.K365S={search:searchAll,build:build};
-})();</script></body></html>
+})();</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>

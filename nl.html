@@ -140,4 +140,4 @@ footer .w{padding-block:28px;display:flex;justify-content:space-between;gap:12px
   function up(){var b=map.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*0.8-b.top)/(b.height*0.85)));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)p=1;r.style.setProperty('--p',p);els.forEach(function(el,i){el.classList.toggle('on',p>=marks[i]-0.01)})}
   if(map.scrollWidth>map.clientWidth)map.scrollLeft=(map.scrollWidth-map.clientWidth)*0.5;addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();})();
-  </script></body></html>
+  </script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
