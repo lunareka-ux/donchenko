@@ -1,5 +1,5 @@
 // Кеш сайту: сторінки — спершу з мережі (щоб правки було видно одразу), фото й шрифти — одразу з кешу з оновленням у фоні.
-const V='donchenko-v34';
+const V='donchenko-v35';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
