@@ -166,9 +166,58 @@ footer{padding-bottom:84px}
 @media (max-width:359px){header nav{flex-wrap:wrap;justify-content:center;row-gap:2px}header nav .lang{margin:0 auto}}
 @media (max-width:380px){header nav{gap:0 6px;font-size:13px}header .lang a{padding-inline:5px}header .w{padding-inline:6px}.intro h1{font-size:34px}.who{font-size:13px}.more a{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.print{translate:none}}
+</style><style id="cover-intro">
+.step.intro{isolation:isolate}
+.step.intro::before{content:"";position:absolute;left:0;right:0;top:0;height:68svh;z-index:-1;background:linear-gradient(#f6f1e6 0,#f6f1e6f0 30%,#f6f1e6c4 62%,#f6f1e600)}
+.htxt{padding:4vh 16px 0}
+.htxt .kick{color:#8a251d;font:700 12px/1.4 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+.intro h1{font:600 clamp(40px,6vw,82px)/1.04 Literata,serif;text-shadow:none;margin:0 auto;max-width:12em;letter-spacing:-.01em}
+.intro h1::after{content:"";display:block;width:56px;height:2px;background:#b6382e;margin:18px auto 14px}
+.born{font:italic 18px/1.4 Literata,serif;color:#2b2621;margin:0}
+.read{display:inline-flex;min-height:44px;align-items:center;margin-top:4px;color:#7d1f18;font:700 16px Manrope,sans-serif;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.snap{width:150px;margin:3svh auto 0;background:#fbf8f0;padding:8px 8px 7px;rotate:-3deg;box-shadow:0 14px 30px #0004}
+.snap img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.snap figcaption{font:italic 13px/1.3 Literata,serif;color:#3d352b;padding-top:6px}
+@media (min-width:900px){.snap{position:absolute;right:3vw;top:44svh;width:150px;rotate:3deg;margin:0}}
+@media (min-width:1200px){.snap{right:8vw;top:36svh;width:184px}}
+@media (max-height:720px) and (max-width:899px){.snap{width:116px}.snap figcaption{font-size:12px}}
+@media (max-height:640px) and (max-width:899px){.snap{display:none}}
+/* paintings first, then the book floats up */
+.step>.leaf{margin-top:46svh}
+.journey.fx .step:not(.intro)>.leaf,.journey.fx .step:not(.intro)>.print{opacity:0;transform:translateY(70px);transition:opacity .25s,transform .25s}
+.journey.fx .step.show>.leaf,.journey.fx .step.show>.print{opacity:1;transform:none;transition:opacity .9s 2.6s,transform 1.1s 2.6s cubic-bezier(.2,.7,.2,1)}
+.journey.fx .step.show>.print{transition-delay:3s}
+.journey.fx .step>.leaf:focus-within{opacity:1;transform:none;transition:none}
+@media (max-width:760px){.step>.leaf{margin-top:44svh}}
+/* bolder: type and space, few effects */
+.htxt{padding-top:3.5svh;will-change:transform,opacity}
+.intro h1{font:600 clamp(48px,min(15.5vw,19svh),150px)/.98 Literata,serif;letter-spacing:-.025em;max-width:9.5em;text-wrap:balance}
+.intro h1::after{margin:22px auto 14px}
+.born{font-size:clamp(18px,1.5vw,22px)}
+.read{font-size:18px}
+.scene img{transform-origin:50% 60%}
+.step>.leaf{border-radius:2px;background:color-mix(in srgb,var(--card) 95%,transparent);padding:30px 34px 30px;width:min(480px,100%);box-shadow:0 24px 70px #0002}
+.leaf p.yr{font:400 clamp(76px,8vw,124px)/.9 Literata,serif;letter-spacing:-.04em;margin:0 0 20px;font-variant-numeric:lining-nums}
+.leaf p.yr span{font-size:15px;letter-spacing:.24em;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.leaf h2{font-weight:600;font-size:clamp(28px,2.8vw,38px)}
+.leaf p{font-size:19px;line-height:1.55}
+.leaf .kick{font:700 13px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.leaf .acts .btn{min-height:52px;display:inline-flex;align-items:center;padding:0 30px;border-radius:40px;font-size:18px}
+.print i{display:none}.print{padding:10px 10px 4px;rotate:1.5deg}.step.r .print{rotate:-1.5deg}
+@media (min-width:900px){.intro h1{font-size:clamp(60px,min(9vw,15svh),150px);max-width:11em}.snap{top:55svh;width:150px;right:5vw}}
+@media (max-width:899px) and (max-height:800px){.snap{width:118px}.snap figcaption{font-size:11.5px}}
+@media (max-width:760px){.step>.leaf{margin-left:-40px;margin-right:-14px;width:auto;max-width:none;padding:26px 22px 28px 40px}.leaf p.yr{font-size:88px}}
+@media (max-width:380px){.intro h1{font-size:clamp(44px,15vw,56px)}.leaf p.yr{font-size:70px}}
+.leaf p.yr{white-space:nowrap;font-size:clamp(64px,5.8vw,88px)}
+html[lang=ru] .intro h1{font-size:clamp(44px,min(13.8vw,15svh),140px)}
+html[lang=nl] .intro h1{font-size:clamp(34px,min(11.2vw,12.5svh),118px)}
+@media (min-width:900px){html[lang=ru] .intro h1{font-size:clamp(56px,min(7.6vw,14svh),136px)}html[lang=nl] .intro h1{font-size:clamp(48px,min(6vw,12svh),108px)}}
+@media (max-width:899px){.snap,.snap figcaption{box-sizing:border-box}.snap{display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 40px);padding:7px 14px 7px 7px;text-align:left;margin-top:2svh;rotate:-2deg}.snap img{width:66px;flex:none}.snap figcaption{font-size:13px;max-width:12em;padding:0}}
+@media (max-width:760px){.leaf p.yr{font-size:clamp(50px,16vw,66px)}.step:not(.intro){padding-bottom:9svh}}
 </style><!--seo--><link rel="canonical" href="https://lunareka-ux.github.io/donchenko/"><meta name="description" content="Книги О. Б. Донченка: спогади, повість та оповідання. Читати онлайн безкоштовно або завантажити EPUB."><link rel="alternate" hreflang="uk" href="https://lunareka-ux.github.io/donchenko/"><link rel="alternate" hreflang="ru" href="https://lunareka-ux.github.io/donchenko/ru.html"><link rel="alternate" hreflang="nl" href="https://lunareka-ux.github.io/donchenko/nl.html"><link rel="alternate" hreflang="x-default" href="https://lunareka-ux.github.io/donchenko/"><meta property="og:type" content="website"><meta property="og:site_name" content="О. Б. Донченко"><meta property="og:locale" content="uk_UA"><meta property="og:title" content="О. Б. Донченко — Історія щасливого життя"><meta property="og:description" content="Книги О. Б. Донченка: спогади, повість та оповідання. Читати онлайн безкоштовно або завантажити EPUB."><meta property="og:url" content="https://lunareka-ux.github.io/donchenko/"><meta property="og:image" content="https://lunareka-ux.github.io/donchenko/img/seo/og-uk.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/seo/icon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="img/seo/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/seo/icon-180.png"><!--/seo--></head><body><header><div class="w"><a class="me" href="#top">О. Б. Донченко</a><nav><a href="#books" data-s="books">Книги</a><a href="#road" data-s="road">Шлях</a><a href="#about" data-s="about">Автор</a><a href="time-uk.html" data-s="time">Час і життя</a><span class="lang"><a href="index.html" lang="uk" aria-current="page">УКР</a><a href="ru.html" lang="ru">РУС</a><a href="nl.html" lang="nl">NL</a></span></nav></div></header><main><section class="journey" id="top"><div class="stage"><div class="scene" data-from="46" data-to="70"><img src="img/journey/river.webp" srcset="img/journey/river-900.webp 900w, img/journey/river.webp 1514w" sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 46%"></div><div class="scene" data-from="22" data-to="74"><img src="img/journey/p1.webp" srcset="img/journey/p1-900.webp 900w, img/journey/p1.webp 1514w" sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 22%"></div><div class="scene" data-from="24" data-to="68"><img data-src="img/journey/p2.webp" data-srcset="img/journey/p2-900.webp 900w, img/journey/p2.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 24%"></div><div class="scene" data-from="26" data-to="70"><img data-src="img/journey/p3.webp" data-srcset="img/journey/p3-900.webp 900w, img/journey/p3.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 26%"></div><div class="scene" data-from="24" data-to="70"><img data-src="img/journey/p4.webp" data-srcset="img/journey/p4-900.webp 900w, img/journey/p4.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 24%"></div><div class="scene" data-from="12" data-to="80"><img data-src="img/journey/nov.webp" data-srcset="img/journey/nov-900.webp 900w, img/journey/nov.webp 1664w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 12%"></div></div><div class="steps-w"><div class="step intro"><div class="htxt"><p class="kick">Спогади О. Б. Донченка</p><h1>Історія щасливого життя</h1>
-<div class="who"><img src="img/author.webp" alt=""><span><b>Олександр Борисович Донченко</b>народився 1941 року в Сибіру</span></div>
-<div class="more"><a href="chytaty-uk-1.html">Почати читати</a></div></div>
+<p class="born">народився 1941 року в Сибіру</p>
+<a class="read" href="chytaty-uk-1.html">Почати читати</a>
+<figure class="snap"><img src="img/author.webp" alt=""><figcaption>Олександр Борисович Донченко</figcaption></figure></div>
 <a class="go" href="#c1">Вирушити в дорогу <span>↓</span></a></div><div class="step" id="c1"><div class="leaf"><p class="yr">1941–1959<span>Сибір</span></p>
 <p class="kick">Частина перша</p><h2>Історія щасливого життя</h2><p>Дитинство в Омській області: радгосп, школа, війна й голодні роки. Сім’я тримається разом, і рятує корова.</p><p class="acts"><a class="btn" href="chytaty-uk-1.html">Читати</a><a class="epub" href="epub/uk-1.epub" download="О. Б. Донченко – Історія щасливого життя. Частина перша.epub" type="application/epub+zip" aria-label="Завантажити EPUB: Історія щасливого життя. Частина перша">Завантажити EPUB</a></p></div><figure class="print"><i></i><img src="img/photo-06.webp" alt="" loading="lazy"><figcaption>Сім’я Донченків: мама, бабуся з онукою Ніною, автор і батько.</figcaption></figure></div><div class="step r" id="c2"><div class="leaf"><p class="yr">1959–1975<span>Новосибірськ</span></p>
 <p class="kick">Частина друга</p><h2>Початок трудового шляху</h2><p>Армія, паровозна топка, технікум і великий завод. Вечірній інститут і власна родина.</p><p class="acts"><a class="btn" href="chytaty-uk-2.html">Читати</a><a class="epub" href="epub/uk-2.epub" download="О. Б. Донченко – Початок трудового шляху.epub" type="application/epub+zip" aria-label="Завантажити EPUB: Початок трудового шляху">Завантажити EPUB</a></p></div><figure class="print"><i></i><img src="img/photo-32.webp" alt="" loading="lazy"><figcaption>Відділ головного технолога заводу «Сибсельмаш»</figcaption></figure></div><div class="step" id="c3"><div class="leaf"><p class="yr">1975–1987<span>Київщина й Євфрат</span></p>
@@ -200,15 +249,18 @@ function load(k){var s=sc[k];if(!s)return;var im=s.firstChild;if(im.dataset.src)
 function up(){q=0;var h=sc[0].offsetHeight,w=sc[0].offsetWidth,cur=0,i;
  for(i=0;i<st.length;i++){if(st[i].getBoundingClientRect().top<h*.55)cur=i}
  load(cur-1);load(cur);load(cur+1);load(cur+2);
- var r=st[cur].getBoundingClientRect(),inT=cur?cl((h*.55-r.top)/(h*.6)):1;
+ var r=st[cur].getBoundingClientRect(),inT=cur?cl((h*.55-r.top)/(h*.3)):1;
  sc.forEach(function(s,k){var on=k===cur||(k===cur-1&&inT<1);s.classList.toggle('on',on);s.style.zIndex=k;
   if(!on){s.style.opacity='';return}var box=st[k].getBoundingClientRect(),p=cl((h*.55-box.top)/box.height),a=+s.dataset.from,b=+s.dataset.to;
   if(k===0)p=cl(-box.top/box.height);
+  if(!calm)s.firstChild.style.transform='scale('+(1+.09*p)+')';
   s.firstChild.style.objectPosition='50% '+(a+(b-a)*(calm?.6:p))+'%';
   if(k===cur&&inT<1&&!calm){var e=inT*inT,size=Math.max(w,h)*(.15+e*4.6),cx=w*(k%2?.72:.28),cy=h*.62;s.classList.add('spread');s.style.opacity=1;
     var v=size+'px '+size+'px',pos=(cx-size/2)+'px '+(cy-size/2)+'px';s.style.webkitMaskSize=s.style.maskSize=v;s.style.webkitMaskPosition=s.style.maskPosition=pos}
   else{s.classList.remove('spread');s.style.opacity=(calm&&k===cur)?inT:1}});
  st.forEach(function(x){var f=x.querySelector('.print');if(f&&!calm){var b=x.getBoundingClientRect();f.style.setProperty('--par',cl((h-b.top)/(h+b.height))*-90+45+'px')}});
+ if(!calm){J.classList.add('fx');st.forEach(function(x,k){if(!k)return;var t=x.getBoundingClientRect().top,n=st[k+1];x.classList.toggle('show',t<sc[0].getBoundingClientRect().top+h*.24&&(!n||n.getBoundingClientRect().top>sc[0].getBoundingClientRect().top+h*.58))})}
+ if(!calm){var z=cl(scrollY/(h*.85)),x=J.querySelector('.htxt');x.style.transform='translateY('+z*h*.42+'px) scale('+(1-.34*z)+')';x.style.opacity=1-cl((z-.15)/.6)}
  var jr=J.getBoundingClientRect(),P=cl(-jr.top/(jr.height-h));
  th.classList.toggle('on',cur>0&&jr.bottom>h*.7);live.style.strokeDashoffset=L*(1-P);
  var pt=live.getPointAtLength(L*P);dot.style.left=pt.x/34*100+'%';dot.style.top=pt.y/800*100+'%'}
@@ -220,7 +272,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 function hh(){document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
 function top(el){return el.getBoundingClientRect().top+scrollY}
 function target(id){var H=hd.offsetHeight;if(!id||id==='top')return 0;var el=document.getElementById(id);if(!el)return 0;
- if(el.classList.contains('step')){var leaf=el.querySelector('.leaf');return Math.round(top(leaf)-H-Math.max(16,(innerHeight-H-leaf.offsetHeight)*.3))}
+ if(el.classList.contains('step')){var leaf=el.querySelector('.leaf');return Math.round(top(el)+leaf.offsetTop-H-Math.max(16,(innerHeight-H-leaf.offsetHeight)*.3))}
  return Math.round(top(el)-H)}
 function stop(){if(anim){cancelAnimationFrame(anim);anim=0}}
 /* near places scroll gently; far places fade through paper so nothing jumps or stalls */
