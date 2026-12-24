@@ -372,4 +372,9 @@ addEventListener('wheel',function(e){if(!on()||e.ctrlKey||Math.abs(e.deltaY)<4)r
  e.preventDefault();if(fresh)move(e.deltaY)},{passive:false});
 addEventListener('keydown',function(e){if(!on()||e.altKey||e.ctrlKey||e.metaKey)return;
  var d=e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)?1:e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)?-1:0;
- if(!d||(e.key===' '&&/^(A|BUTTON|INPUT)$/.test(e.target.tagName)))return;if(move(d))e.preventDefault()})})();</script></body></html>
+ if(!d||(e.key===' '&&/^(A|BUTTON|INPUT)$/.test(e.target.tagName)))return;if(move(d))e.preventDefault()})})();</script><style id="last-css">.lastat{font:italic 15px/1.35 Literata,serif;color:#2b2621;text-shadow:0 0 10px #f6f1e6,0 0 4px #f6f1e6;margin:0 auto;max-width:22em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:899px){.intro .lastat~.snap{margin-top:1svh}}@media (max-height:640px) and (max-width:899px){.intro .lastat~.snap{display:none}}</style>
+<script id="last-v1">(function(){var LABEL='Продовжити читання';function u(){try{var x=JSON.parse(localStorage.getItem('k365r_last'));if(!x||!/^chytaty-[a-z]{2}-\d\.html$/.test(x.u))return;
+var a=document.querySelector('.step.intro .read'),n=document.querySelector('.lastat');a.href=x.u;a.textContent=LABEL;
+if(!n){n=document.createElement('p');n.className='lastat';a.parentNode.insertBefore(n,a.nextSibling)}n.textContent=x.b+(x.h&&x.h!==x.b?' · '+x.h:'')}catch(e){}}
+u();addEventListener('pageshow',u)})()</script></body></html>
