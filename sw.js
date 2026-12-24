@@ -1,10 +1,10 @@
 // Кеш сайту: сторінки — спершу з мережі (щоб правки було видно одразу), фото й шрифти — одразу з кешу з оновленням у фоні.
-const V='donchenko-v10';
+const V='donchenko-v11';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
-  const u=new URL(r.url);if(u.origin!==location.origin)return;
+  const u=new URL(r.url);if(u.origin!==location.origin)return;if(u.pathname.endsWith('.epub'))return;
   const page=r.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/');
   if(page){
     e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c));}return res;}).catch(()=>caches.match(r)));
