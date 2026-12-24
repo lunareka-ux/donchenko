@@ -214,6 +214,11 @@ html[lang=nl] .intro h1{font-size:clamp(34px,min(11.2vw,12.5svh),118px)}
 @media (min-width:900px){html[lang=ru] .intro h1{font-size:clamp(56px,min(7.6vw,14svh),136px)}html[lang=nl] .intro h1{font-size:clamp(48px,min(6vw,12svh),108px)}}
 @media (max-width:899px){.snap,.snap figcaption{box-sizing:border-box}.snap{display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 40px);padding:7px 14px 7px 7px;text-align:left;margin-top:2svh;rotate:-2deg}.snap img{width:66px;flex:none}.snap figcaption{font-size:13px;max-width:12em;padding:0}}
 @media (max-width:760px){.leaf p.yr{font-size:clamp(50px,16vw,66px)}.step:not(.intro){padding-bottom:9svh}}
+</style><style id="zoom-v1">
+.scene img{position:absolute;left:0;top:0;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
+.scene.zoom img{transition:transform 5.5s cubic-bezier(.3,.3,.2,1)}
+.journey.fx .step.show>.leaf{transition-delay:2.2s}
+.journey.fx .step.show>.print{transition-delay:2.6s}
 </style><!--seo--><link rel="canonical" href="https://lunareka-ux.github.io/donchenko/"><meta name="description" content="Книги О. Б. Донченка: спогади, повість та оповідання. Читати онлайн безкоштовно або завантажити EPUB."><link rel="alternate" hreflang="uk" href="https://lunareka-ux.github.io/donchenko/"><link rel="alternate" hreflang="ru" href="https://lunareka-ux.github.io/donchenko/ru.html"><link rel="alternate" hreflang="nl" href="https://lunareka-ux.github.io/donchenko/nl.html"><link rel="alternate" hreflang="x-default" href="https://lunareka-ux.github.io/donchenko/"><meta property="og:type" content="website"><meta property="og:site_name" content="О. Б. Донченко"><meta property="og:locale" content="uk_UA"><meta property="og:title" content="О. Б. Донченко — Історія щасливого життя"><meta property="og:description" content="Книги О. Б. Донченка: спогади, повість та оповідання. Читати онлайн безкоштовно або завантажити EPUB."><meta property="og:url" content="https://lunareka-ux.github.io/donchenko/"><meta property="og:image" content="https://lunareka-ux.github.io/donchenko/img/seo/og-uk.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/seo/icon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="img/seo/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/seo/icon-180.png"><!--/seo--></head><body><header><div class="w"><a class="me" href="#top">О. Б. Донченко</a><nav><a href="#books" data-s="books">Книги</a><a href="#road" data-s="road">Шлях</a><a href="#about" data-s="about">Автор</a><a href="time-uk.html" data-s="time">Час і життя</a><span class="lang"><a href="index.html" lang="uk" aria-current="page">УКР</a><a href="ru.html" lang="ru">РУС</a><a href="nl.html" lang="nl">NL</a></span></nav></div></header><main><section class="journey" id="top"><div class="stage"><div class="scene" data-from="46" data-to="70"><img src="img/journey/river.webp" srcset="img/journey/river-900.webp 900w, img/journey/river.webp 1514w" sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 46%"></div><div class="scene" data-from="22" data-to="74"><img src="img/journey/p1.webp" srcset="img/journey/p1-900.webp 900w, img/journey/p1.webp 1514w" sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 22%"></div><div class="scene" data-from="24" data-to="68"><img data-src="img/journey/p2.webp" data-srcset="img/journey/p2-900.webp 900w, img/journey/p2.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 24%"></div><div class="scene" data-from="26" data-to="70"><img data-src="img/journey/p3.webp" data-srcset="img/journey/p3-900.webp 900w, img/journey/p3.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 26%"></div><div class="scene" data-from="24" data-to="70"><img data-src="img/journey/p4.webp" data-srcset="img/journey/p4-900.webp 900w, img/journey/p4.webp 1514w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 24%"></div><div class="scene" data-from="12" data-to="80"><img data-src="img/journey/nov.webp" data-srcset="img/journey/nov-900.webp 900w, img/journey/nov.webp 1664w" data-sizes="(max-width:760px) 130vw, 100vw" alt="" style="object-position:50% 12%"></div></div><div class="steps-w"><div class="step intro"><div class="htxt"><p class="kick">Спогади О. Б. Донченка</p><h1>Історія щасливого життя</h1>
 <p class="born">народився 1941 року в Сибіру</p>
 <a class="read" href="chytaty-uk-1.html">Почати читати</a>
@@ -246,19 +251,22 @@ calm=matchMedia('(prefers-reduced-motion: reduce)').matches,q=0;
 live.style.strokeDasharray=L;
 function cl(v){return Math.max(0,Math.min(1,v))}
 function load(k){var s=sc[k];if(!s)return;var im=s.firstChild;if(im.dataset.src){im.sizes=im.dataset.sizes;im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}}
+/* key object of each painting: river house, Siberian hut, factory, dam, the white Volga, photo enlarger */
+var F=[[.69,.545],[.30,.65],[.38,.52],[.57,.40],[.72,.73],[.78,.56]];
+function frame(k,z){var s=sc[k],im=s.firstChild,bw=s.offsetWidth,bh=s.offsetHeight,R=k===5?1.5:2321/1515,W=Math.max(bw,bh/R),H=W*R,
+ desk=bw>760,S=z?1:(k?1.6:1.25),Tx=!z&&desk&&k?(k%2?.62:.38):.5,Ty=z?.5:(k===0?.62:(desk?.52:.42));
+ function mn(v,l){return Math.max(l,Math.min(0,v))}
+ var x=mn(Tx*bw-F[k][0]*W*S,bw-W*S),y=mn(Ty*bh-F[k][1]*H*S,bh-H*S);
+ im.style.width=W+'px';im.style.height=H+'px';im.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+S+')';s._size=bw+'x'+bh}
 function up(){q=0;var h=sc[0].offsetHeight,w=sc[0].offsetWidth,cur=0,i;
  for(i=0;i<st.length;i++){if(st[i].getBoundingClientRect().top<h*.55)cur=i}
  load(cur-1);load(cur);load(cur+1);load(cur+2);
  var r=st[cur].getBoundingClientRect(),inT=cur?cl((h*.55-r.top)/(h*.3)):1;
- sc.forEach(function(s,k){var on=k===cur||(k===cur-1&&inT<1);s.classList.toggle('on',on);s.style.zIndex=k;
-  if(!on){s.style.opacity='';return}var box=st[k].getBoundingClientRect(),p=cl((h*.55-box.top)/box.height),a=+s.dataset.from,b=+s.dataset.to;
-  if(k===0)p=cl(-box.top/box.height);
-  if(!calm)s.firstChild.style.transform='scale('+(1+.09*p)+')';
-  s.firstChild.style.objectPosition='50% '+(a+(b-a)*(calm?.6:p))+'%';
-  if(k===cur&&inT<1&&!calm){var e=inT*inT,size=Math.max(w,h)*(.15+e*4.6),cx=w*(k%2?.72:.28),cy=h*.62;s.classList.add('spread');s.style.opacity=1;
-    var v=size+'px '+size+'px',pos=(cx-size/2)+'px '+(cy-size/2)+'px';s.style.webkitMaskSize=s.style.maskSize=v;s.style.webkitMaskPosition=s.style.maskPosition=pos}
-  else{s.classList.remove('spread');s.style.opacity=(calm&&k===cur)?inT:1}});
- st.forEach(function(x){var f=x.querySelector('.print');if(f&&!calm){var b=x.getBoundingClientRect();f.style.setProperty('--par',cl((h-b.top)/(h+b.height))*-90+45+'px')}});
+ sc.forEach(function(s,k){var on=k===cur||(k===cur-1&&inT<1),size=w+'x'+h;s.classList.toggle('on',on);s.style.zIndex=k;
+  if(!on){s.style.opacity='';if(s._z){s._z=0;s.classList.remove('zoom');s._size=''}if(s._size!==size)frame(k,calm?1:0);return}
+  if(s._size!==size)frame(k,s._z||calm?1:0);
+  s.style.opacity=(k===cur&&inT<1)?inT:1;
+  if(k===cur&&inT>=1&&!calm&&!s._z){s._z=1;requestAnimationFrame(function(){requestAnimationFrame(function(){if(s._z){s.classList.add('zoom');frame(k,1)}})})}});
  if(!calm){J.classList.add('fx');st.forEach(function(x,k){if(!k)return;var t=x.getBoundingClientRect().top,n=st[k+1];x.classList.toggle('show',t<sc[0].getBoundingClientRect().top+h*.24&&(!n||n.getBoundingClientRect().top>sc[0].getBoundingClientRect().top+h*.58))})}
  if(!calm){var z=cl(scrollY/(h*.85)),x=J.querySelector('.htxt');x.style.transform='translateY('+z*h*.42+'px) scale('+(1-.34*z)+')';x.style.opacity=1-cl((z-.15)/.6)}
  var jr=J.getBoundingClientRect(),P=cl(-jr.top/(jr.height-h));
