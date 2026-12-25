@@ -381,4 +381,21 @@ addEventListener('keydown',function(e){if(!on()||e.altKey||e.ctrlKey||e.metaKey)
 @media (max-height:640px) and (max-width:899px){.intro .resume~.snap{display:none}}</style>
 <script id="last-v1">(function(){var LABEL='Продовжити читання',L='uk';function g(k){try{var x=JSON.parse(localStorage.getItem(k));return x&&new RegExp('^chytaty-'+L+'-\\d(\\.html)?$').test(x.u)?x:null}catch(e){return null}}function u(){try{var x=g('k365r_last_'+L)||g('k365r_last');if(!x)return;
 var a=document.querySelector('.step.intro .read'),t=document.createElement('b'),n=document.createElement('span');a.href=x.u;a.classList.add('resume');t.textContent=LABEL+' →';n.textContent=x.b+(x.h&&x.h!==x.b?' · '+x.h:'');a.textContent='';a.append(t,n)}catch(e){}}
-u();addEventListener('pageshow',u)})()</script></body></html>
+u();addEventListener('pageshow',u)})()</script><style id="shelf-css">.allbooks{box-sizing:border-box;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;padding:20px 0 28px}
+.allbooks>.w{box-sizing:border-box;width:100%;max-width:1540px;padding-inline:0;margin-inline:auto}
+.allbooks>.w>h2,.allbooks>.w>p{padding-inline:20px}.allbooks h2{margin:0}
+.strip{position:relative;margin-top:6px}
+.allbooks .planks{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(16px,2.2vw,30px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:18px 24px 26px;margin:0;border:0;scrollbar-width:none;background:linear-gradient(light-dark(#a9825a,#6a4f36),light-dark(#a9825a,#6a4f36)) left bottom 14px/100% 12px no-repeat}
+.allbooks .planks::-webkit-scrollbar{display:none}
+.allbooks .planks .bk{flex:0 0 auto;scroll-snap-align:start;width:min(74vw,calc((100svh - 245px) * .667),360px);min-width:180px}
+.allbooks .planks .bk img{aspect-ratio:2/3;object-fit:cover}
+.arr{position:absolute;top:calc(50% - 32px);z-index:3;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#a5271f;color:#fff;font:700 30px/1 Manrope,sans-serif;box-shadow:0 8px 22px #0006}
+.arr.l{left:8px}.arr.r{right:8px}.arr[disabled]{opacity:0;pointer-events:none}
+@media (pointer:coarse),(max-width:760px){.arr{display:none}}</style>
+<script id="shelf-v1">(function(){var p=document.querySelector('.allbooks .planks');if(!p||p.parentNode.className==='strip')return;
+var w=document.createElement('div');w.className='strip';p.parentNode.insertBefore(w,p);w.appendChild(p);
+var L=['Попередні книги','Наступні книги'];function mk(c,t,d,l){var b=document.createElement('button');b.type='button';b.className='arr '+c;b.textContent=t;b.setAttribute('aria-label',l);
+b.onclick=function(){var k=p.querySelector('.bk'),s=k.getBoundingClientRect().width+parseFloat(getComputedStyle(p).columnGap);p.scrollBy({left:d*s,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};w.appendChild(b);return b}
+var a=mk('l','\u2039',-1,L[0]),z=mk('r','\u203a',1,L[1]);
+function u(){a.disabled=p.scrollLeft<8;z.disabled=p.scrollLeft>p.scrollWidth-p.clientWidth-8}
+p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})()</script></body></html>
