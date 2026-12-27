@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Словарик — А. Б. Донченко</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,650;1,7..72,400&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#191613);--ink:light-dark(#2b2621,#efe8da);--mut:light-dark(#625a4e,#b5ab9b);--card:light-dark(#fffaf0,#2a2520);--line:light-dark(#d9ccb4,#453d33);--red:light-dark(#b6382e,#ee7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.top{font:600 15px/1 Manrope,sans-serif;border-top:6px solid #b6382e;background:var(--bg)}
+.top .w{max-width:none;display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:16px}
+.top a{text-decoration:none;padding:14px 0}.top nav{display:flex;align-items:center;gap:4px}.top nav a{padding:14px 9px;color:var(--mut)}.top nav a.gls{color:var(--red);margin-right:10px}.top nav a.on{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
+.hero{position:relative;min-height:min(74vh,640px);display:grid;align-items:start;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(#0002,#0004 38%,#000 66%,#000 84%,#0000);mask:linear-gradient(#0002,#0004 38%,#000 66%,#000 84%,#0000)}
+.hero .w{position:relative;text-align:center;padding-top:clamp(28px,6vh,64px)}
+h1{font-size:clamp(46px,9vw,104px);line-height:1.02;letter-spacing:-.02em;margin:0;font-weight:650}
+.hero .c p{max-width:31em;margin:18px auto 0;font-size:clamp(18px,2vw,21px);text-wrap:balance}
+.eras{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.eras div{display:flex;overflow-x:auto;max-width:1180px;margin:0 auto;padding-inline:8px;scrollbar-width:none}
+.eras a{flex:1 0 auto;text-align:center;font:600 15px/1 Manrope,sans-serif;text-decoration:none;color:var(--mut);padding:17px 14px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+.eras a.on{color:var(--ink);border-color:var(--red)}
+.era{background:var(--e);padding-block:clamp(48px,7vw,96px)}
+.era[data-e="1907"]{--e:light-dark(#efe3cb,#241d14)}.era[data-e="1941"]{--e:light-dark(#dcd9d3,#1b1b1c)}.era[data-e="1948"]{--e:light-dark(#e4eaea,#18201f)}
+.era[data-e="1960"]{--e:light-dark(#f1e7d6,#221c15)}.era[data-e="1975"]{--e:light-dark(#f4dfbd,#2a1f10)}.era[data-e="1991"]{--e:light-dark(#e9edd8,#1b2014)}
+.era header{text-align:center;margin-bottom:clamp(28px,4vw,56px)}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:0;font-weight:650;text-wrap:balance}
+.era header p{margin:12px auto 0;max-width:34em;color:var(--mut);text-wrap:balance}
+.road{position:relative}
+.road::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:light-dark(#0002,#fff3)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 172px minmax(0,1fr);align-items:start;padding-block:clamp(22px,3vw,40px)}
+h3{grid-column:2;grid-row:1;margin:0;text-align:center;background:var(--e);padding-block:6px 12px;position:relative;font-weight:400}
+h3 span{display:block}h3 span:first-child{font-size:46px;line-height:1.05;font-weight:650;color:var(--red);letter-spacing:-.02em}
+h3 span:first-child.rng{font-size:29px}
+.age{font:600 14px/1.35 Manrope,sans-serif;color:var(--mut);margin-top:4px}
+.fam{grid-column:1;grid-row:1}.wor{grid-column:3;grid-row:1;color:var(--mut);font-size:17px}
+.row p{margin:0;max-width:34em}
+figure{margin:0 0 16px}figure button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;font:inherit}
+figure img{display:block;width:100%;height:auto}
+figcaption{font:500 14px/1.45 Manrope,sans-serif;color:var(--mut);padding-top:8px}
+figcaption small{display:block;font-size:13px}
+.f button{background:#fffdf6;padding:9px 9px 11px;box-shadow:0 1px 2px #0003,0 10px 24px -10px #0006}
+.f:not(.draw) button{rotate:-.7deg}.row:nth-child(even) .f:not(.draw) button{rotate:.6deg}
+.f.tall,.g.tall{max-width:min(340px,100%)}.fam .f{margin-left:auto}.fam .f.tall figcaption{max-width:none}
+.f.draw button{background:#f3ecdc}.f.draw img{mix-blend-mode:multiply}
+.g{max-width:none;margin-inline:0;padding:0}.g.tall{max-width:min(360px,100%)}
+@media(min-width:761px){.row:not(.solo) .fam{justify-self:end;width:100%}.row:not(.solo) .fam:has(.tall:first-child){max-width:350px}.row:not(.solo) .wor:has(.tall:first-child){max-width:370px}}
+.read{display:inline-block;margin-top:8px;padding-block:8px;font:600 15px/1.4 Manrope,sans-serif;color:var(--red);text-underline-offset:4px}
+.solo h3{grid-column:1/-1;width:172px;margin:0 auto}.solo .fam,.solo .wor{grid-column:1/-1;grid-row:2;max-width:760px;margin:12px auto 0;width:100%;background:var(--e);padding-block:6px;position:relative;color:var(--ink);font-size:18px}
+.solo .f,.solo .g{margin-inline:auto}.solo p{margin-inline:auto;text-align:center;text-wrap:balance}.solo .read{display:block;text-align:center}
+.solo figure figcaption{text-align:center}
+.gl{padding-block:clamp(48px,7vw,96px)}.gl>.w>p{color:var(--mut);margin:12px 0 28px}
+dl{columns:3 280px;column-gap:44px;margin:0}dl div{break-inside:avoid;padding:12px 0;border-top:1px solid var(--line)}dt{font-weight:650}dd{margin:2px 0 0;font-size:16px;line-height:1.5;color:var(--mut)}
+dl img{display:block;width:100%;max-width:240px;background:#f3ecdc;border-radius:3px;margin:2px 0 10px}
+.more{padding-block:clamp(40px,6vw,72px);text-align:center}.more p{margin:0 0 14px}.more a{display:inline-block;font:700 17px/1.2 Manrope,sans-serif;background:#b6382e;color:#fff;text-decoration:none;padding:16px 26px;border-radius:30px}
+footer{border-top:1px solid var(--line);font:500 14px/1.6 Manrope,sans-serif;color:var(--mut);padding-block:28px 48px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;color:#f3ecdc;overflow:auto}dialog::backdrop{background:#14110ef0}
+dialog img{display:block;max-width:94vw;max-height:80vh;width:auto;height:auto;margin:auto;background:#f3ecdc}dialog p{font:500 15px/1.5 Manrope,sans-serif;text-align:center;max-width:44em;margin:12px auto 4px}dialog small{display:block}
+dialog button{display:block;margin:8px auto 0;font:600 16px Manrope,sans-serif;min-height:44px;padding:0 22px;border:1px solid #f3ecdc88;border-radius:22px;background:none;color:inherit;cursor:pointer}
+@media(max-width:760px){
+.road::before{left:0}.row{display:block;padding:18px 0 26px 20px}
+h3{text-align:left;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:4px 12px}h3::before{content:"";position:absolute;left:-26px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+h3 span:first-child,h3 span:first-child.rng{font-size:38px}.age{margin:0}
+.fam .f{margin-left:0}.wor{margin-top:28px}.row:not(.solo) .wor::before{content:"Тем временем вокруг";display:block;font:700 14px/1.4 Manrope,sans-serif;color:var(--ink);margin-bottom:8px}
+.solo h3{width:auto}.solo .fam,.solo .wor{margin-top:0;padding:0}.solo p,.solo figure figcaption,.solo .read{text-align:left}.solo .f,.solo .g{margin-inline:0}
+.hero{min-height:72vh}}
+@media(max-width:560px){.top nav a.gls{display:none}.top a{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gl h1{font-size:clamp(40px,6vw,68px)}.gl h2{font-size:28px;margin:44px 0 14px}.gl>.w>p{font-size:20px}
+</style><!--seo--><link rel="canonical" href="https://lunareka-ux.github.io/donchenko/slovnyk-ru.html"><meta name="description" content="Незнакомые слова и сокращения из книг А. Б. Донченко."><link rel="alternate" hreflang="uk" href="https://lunareka-ux.github.io/donchenko/slovnyk-uk.html"><link rel="alternate" hreflang="ru" href="https://lunareka-ux.github.io/donchenko/slovnyk-ru.html"><link rel="alternate" hreflang="nl" href="https://lunareka-ux.github.io/donchenko/slovnyk-nl.html"><link rel="alternate" hreflang="x-default" href="https://lunareka-ux.github.io/donchenko/slovnyk-uk.html"><meta property="og:type" content="article"><meta property="og:site_name" content="А. Б. Донченко"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Словарик — А. Б. Донченко"><meta property="og:description" content="Незнакомые слова и сокращения из книг А. Б. Донченко."><meta property="og:url" content="https://lunareka-ux.github.io/donchenko/slovnyk-ru.html"><meta property="og:image" content="https://lunareka-ux.github.io/donchenko/img/seo/og-ru.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/seo/icon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="img/seo/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/seo/icon-180.png"><!--/seo--></head><body>
+<div class="top"><div class="w"><a href="ru.html">← На главную</a><nav aria-label="Язык"><a class="gls" href="time-ru.html">Время и жизнь</a><a href="slovnyk-uk.html" lang="uk">УКР</a><a href="slovnyk-ru.html" lang="ru" class=on aria-current=page>РУС</a><a href="slovnyk-nl.html" lang="nl">NL</a></nav></div></div>
+<main class="gl"><div class="w"><h1>Словарик</h1><p>Здесь объяснены слова и сокращения, которые сегодня знакомы уже не всем.</p><dl><div><dt>Губерния, уезд</dt><dd>Административные единицы Российской империи: губерния примерно как нынешняя область, уезд как район.</dd></div><div><dt>Городовой</dt><dd>Рядовой полицейский в царское время.</dd></div><div><dt>Червонец</dt><dd>Золотая монета царского времени в 10 рублей; позже так называли и купюру в 10 рублей.</dd></div><div><dt>Торгсин</dt><dd>Советские магазины 1930-х годов, где продукты продавали за валюту, золото и драгоценности.</dd></div><div><dt>Раскулачивание</dt><dd>Когда у более зажиточных крестьян отбирали имущество, а семьи часто увозили в ссылку.</dd></div><div><dt>Колхоз</dt><dd>Коллективное хозяйство: земля и скот общие, а платили долгое время зерном, а не деньгами.</dd></div><div><dt>Совхоз</dt><dd>Государственное сельское хозяйство, где рабочие получали зарплату.</dd></div><div><dt>НКВД</dt><dd>Народный комиссариат внутренних дел; при Сталине — тайная полиция, проводившая аресты и высылки.</dd></div><div><dt>Спецпереселенцы</dt><dd>Люди, которых выслали в Сибирь или Казахстан и запретили выезжать без разрешения.</dd></div><div><dt>Трудовой фронт</dt><dd>Принудительная работа на заводах, шахтах и лесоразработках во время войны.</dd></div><div><dt>ИПТАП</dt><dd>Истребительно-противотанковый артиллерийский полк.</dd></div><div><dt>Землянка</dt><dd>Жильё, наполовину вкопанное в землю.</dd></div><div><dt>Саман</dt><dd>Кирпич из глины и соломы, высушенный на солнце.</dd></div><div><dt>Завалинка</dt><dd>Земляная насыпь вдоль стены дома, чтобы зимой было теплее.</dd></div><div><img src="img/time/d-p1-voda.webp" alt="" loading="lazy"><dt>Коромысло</dt><dd>Деревянная дуга, на которой носят два ведра на плечах.</dd></div><div><dt>Жмых (макуха)</dt><dd>То, что остаётся от семян, когда из них выжали масло. В голодные годы его ели.</dd></div><div><dt>Бакенщик</dt><dd>Человек, который следил на реке за бакенами — плавучими знаками, указывающими судам путь.</dd></div><div><dt>Острога</dt><dd>Вилы с зубцами, которыми бьют рыбу, часто ночью при огне.</dd></div><div><dt>Кирза (кирзовые сапоги)</dt><dd>Плотная ткань, обработанная под кожу; из неё шили солдатские сапоги.</dd></div><div><dt>Комсорг</dt><dd>Руководитель комсомольской группы в классе, цехе или роте.</dd></div><div><dt>Техникум</dt><dd>Учебное заведение среднего специального образования, теперь — колледж.</dd></div><div><dt>НЭТИ</dt><dd>Новосибирский электротехнический институт, ныне технический университет.</dd></div><div><dt>Дедовщина</dt><dd>Издевательства старослужащих над новобранцами.</dd></div><div><dt>Самоволка</dt><dd>Когда солдат уходит из части без разрешения.</dd></div><div><dt>Гауптвахта</dt><dd>Помещение, где военных держат под арестом.</dd></div><div><dt>Тормозок</dt><dd>Еда, которую шахтёр берёт с собой в шахту.</dd></div><div><dt>Клеть</dt><dd>Шахтный лифт для людей и грузов.</dd></div><div><img src="img/time/d-p2-pidiom.webp" alt="" loading="lazy"><dt>Тендер</dt><dd>Вагон с углём и водой, прицепленный к паровозу.</dd></div><div><dt>Прописка</dt><dd>Обязательная регистрация по адресу; без неё не брали на работу.</dd></div><div><dt>Коммуналка</dt><dd>Квартира, где в каждой комнате живёт отдельная семья, а кухня общая.</dd></div><div><dt>Военпред</dt><dd>Военный представитель на заводе: принимал продукцию для армии.</dd></div><div><dt>Рационализаторское предложение</dt><dd>Идея рабочего или инженера, как сделать работу быстрее или дешевле; за неё платили премию.</dd></div><div><dt>ОБХСС</dt><dd>Отдел милиции, боровшийся с хищениями государственного имущества.</dd></div><div><dt>Обком, райком</dt><dd>Областной и районный комитеты партии; на деле именно они управляли областью и районом.</dd></div><div><dt>Трест</dt><dd>Объединение нескольких государственных предприятий одной отрасли.</dd></div><div><dt>ГРЭС</dt><dd>Крупная тепловая электростанция, например Трипольская.</dd></div><div><dt>ЗЭСМ</dt><dd>Трест «Загранэнергостроймонтаж», строивший электростанции за границей.</dd></div><div><dt>Чековые рубли</dt><dd>Чеки Внешэкономбанка для тех, кто работал за границей. За них без очереди покупали импортные вещи и автомобили.</dd></div><div><dt>Союз</dt><dd>Так коротко называли Советский Союз: «уехать в Союз», «купить в Союзе».</dd></div><div><dt>Контракт</dt><dd>В рассказах об Ираке — вся советская стройка за границей вместе с посёлком и людьми: «приехать на контракт».</dd></div><div><dt>Север</dt><dd>Север Сибири с золотыми приисками и нефтью, куда ездили на большие заработки.</dd></div><div><dt>Зона</dt><dd>Территория лагеря для заключённых.</dd></div><div><dt>Характеристика</dt><dd>Письменный отзыв о работнике; без неё не выпускали за границу.</dd></div><div><dt>Накрыть поляну</dt><dd>Угостить друзей или коллег по какому-нибудь поводу.</dd></div><div><dt>Купоны</dt><dd>Временные деньги Украины с 1992 по 1996 год.</dd></div><div><dt>Кум</dt><dd>Крёстный отец ребёнка по отношению к его родителям; в Украине это почти родственник.</dd></div></dl></div></main>
+<section class="more"><div class="w"><a href="time-ru.html">Время и жизнь →</a></div></section>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
