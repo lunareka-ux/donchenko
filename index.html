@@ -395,7 +395,26 @@ p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEv
 @media (min-width:900px){.intro a.read.resume b{font-size:24px}.intro a.read.resume span{font-size:20px}}
 @media (max-width:899px){.intro a.read.resume{padding:10px 14px 10px 16px}.intro a.read.resume b{font-size:19px}.intro a.read.resume span{font-size:16px}.intro .resume~.snap{margin-top:1svh}}
 @media (min-height:660px) and (max-width:899px){.intro a.read.resume span{-webkit-line-clamp:3}}
-@media (max-height:640px) and (max-width:899px){.intro .resume~.snap{display:none}}</style>
-<script id="last-v1">(function(){var LABEL='Продовжити читання',L='uk',N={"1":89,"2":89,"3":70,"4":72,"7":12,"8":16,"9":2};function end(x){if(x.v)return false;var n=x.u.split('-')[2].charAt(0),p=JSON.parse(localStorage.getItem('k365r_'+L+'-'+n+'_pos'));return !!p&&p.c>=N[n]-1}function g(k){try{var x=JSON.parse(localStorage.getItem(k));return x&&!end(x)&&new RegExp('^chytaty-'+L+'-\\d(\\.html)?$').test(x.u)?x:null}catch(e){return null}}function u(){try{var x=g('k365r_last_'+L)||g('k365r_last');if(!x)return;
-var a=document.querySelector('.step.intro .read'),t=document.createElement('b'),n=document.createElement('span');a.href=x.u;a.classList.add('resume');t.textContent=LABEL+' →';n.textContent=x.b+(x.h&&x.h!==x.b?' · '+x.h:'');a.textContent='';a.append(t,n)}catch(e){}}
+.intro div.resume.all{box-sizing:border-box;width:min(100%,31rem);margin:1.6svh auto 0;padding:14px 22px 16px 24px;text-align:left;text-shadow:none;background:#fbf6e9;border:1px solid #d8c9a8;border-left:7px solid #a5271f;border-radius:2px;box-shadow:0 8px 24px rgba(43,38,33,.28)}
+.intro div.resume.all b{display:block;font:700 21px/1.25 Manrope,sans-serif;color:#8d1f18}
+.intro div.resume.all p{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.intro div.resume.all a{display:inline-block;padding:10px 18px;border:2px solid #a5271f;border-radius:2px;font:700 17px/1.2 Manrope,sans-serif;color:#8d1f18;text-decoration:none}
+@media (min-width:900px){.intro div.resume.all b{font-size:24px}}
+@media (max-width:899px){.intro div.resume.all{padding:10px 14px 12px 16px}.intro div.resume.all b{font-size:19px}.intro div.resume.all a{font-size:16px;padding:9px 14px}}
+@media (max-height:640px) and (max-width:899px){.intro .resume~.snap{display:none}}
+@media (max-height:640px) and (max-width:899px){.intro div.resume.all{margin-top:.8svh;padding:8px 10px 10px 12px}.intro div.resume.all b{font-size:17px}.intro div.resume.all p{gap:6px;margin-top:7px}.intro div.resume.all a{font-size:15px;padding:6px 8px}}</style>
+<script id="last-v1">(function(){var C={"L": "uk", "N": {"1": 89, "2": 89, "3": 70, "4": 72, "7": 12, "8": 16, "9": 2}, "T": {"1": "Історія щасливого життя. Частина перша", "2": "Початок трудового шляху", "3": "Шлях на батьківщину предків", "4": "Повернення додому", "7": "Пам’ять про друга", "8": "Оповідання. Том 1", "9": "Оповідання. Том 2"}, "album": "Фотоальбом", "all": "Ви прочитали все", "cont": "Продовжити читання", "next": "Читати далі", "time": "Час і життя"},L=C.L,N=C.N,O=[1,2,3,4,7,8,9];
+function J(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function end(x){if(x.v)return false;var n=x.u.split('-')[2].charAt(0),p=J('k365r_'+L+'-'+n+'_pos');return !!p&&p.c>=N[n]-1}
+function g(k){var x=J(k);return x&&!end(x)&&new RegExp('^chytaty-'+L+'-[0-9]([.]html)?$').test(x.u)?x:null}
+function old(){if(J('k365r_mig_'+L))return;var d=J('k365r_done_'+L)||[];O.forEach(function(n){var p=J('k365r_'+L+'-'+n+'_pos');if(p&&p.c>=N[n]-1&&d.indexOf(n)<0){d.push(n);if(!J('k365r_fin_'+L))localStorage.setItem('k365r_fin_'+L,n)}});localStorage.setItem('k365r_done_'+L,JSON.stringify(d));localStorage.setItem('k365r_mig_'+L,'1')}
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+var home=null;
+function card(a,href,label,sub){a.href=href;a.classList.add('resume');a.textContent='';a.append(el('b',label+' →'),el('span',sub))}
+function u(){try{var a=document.querySelector('.step.intro .read');if(!a)return;if(!home)home=[a.getAttribute('href'),a.innerHTML];
+var w=document.querySelector('.resume.all');if(w)w.remove();a.style.display='';a.classList.remove('resume');a.setAttribute('href',home[0]);a.innerHTML=home[1];
+old();var x=g('k365r_last_'+L)||g('k365r_last');if(x){card(a,x.u,C.cont,x.b+(x.h&&x.h!==x.b?' · '+x.h:''));return}
+var d=J('k365r_done_'+L)||[];if(!d.length)return;var i=O.indexOf(+J('k365r_fin_'+L));
+for(var k=1;k<=O.length;k++){var n=O[(i+k)%O.length];if(d.indexOf(n)<0){card(a,'chytaty-'+L+'-'+n+'.html',C.next,C.T[n]);return}}
+var box=el('div'),p=el('p');box.className='resume all';[['album-',C.album],['time-',C.time]].forEach(function(y){var l=el('a',y[1]);l.href=y[0]+L+'.html';p.append(l)});box.append(el('b',C.all),p);a.style.display='none';a.parentNode.insertBefore(box,a.nextSibling)}catch(e){}}
 u();addEventListener('pageshow',u)})()</script></body></html>
