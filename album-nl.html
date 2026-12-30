@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Fotoalbum — A. B. Dontsjenko</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#191613);--ink:light-dark(#2b2621,#efe8da);--mut:light-dark(#6b6255,#b5ab9b);--line:light-dark(#e3d8c2,#3a342b);--red:light-dark(#b6382e,#ee7b6e);--mat:light-dark(#fffdf8,#26211b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -9,18 +9,18 @@
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;overflow-x:clip}
 header,main,footer{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
-button,select{font:600 15px Manrope,Arial,sans-serif;color:var(--ink)}
+button,select{font:600 15px Commissioner,Arial,sans-serif;color:var(--ink)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar>div{max-width:1240px;margin:auto;padding:8px max(16px,4vw);display:flex;gap:12px;align-items:center;justify-content:space-between}
-select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--mat);padding:0 10px;flex:0 1 380px;text-overflow:ellipsis}
-nav{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+select{height:44px;border:1px solid var(--line);border-radius:3px;background:var(--mat);padding:0 10px;flex:0 1 380px;text-overflow:ellipsis}
+nav{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex:none}
 nav button{border:0;background:none;padding:0 14px;height:44px;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#191613)}
 nav .s{display:none}
 h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;margin:0 0 14px;font-weight:600;text-wrap:balance}
 header{padding-top:40px;padding-bottom:8px}
 header p{margin:0 0 10px;color:var(--mut);max-width:64ch}
-.chk{display:none;gap:10px;align-items:center;margin-top:16px;font:600 15px Manrope,Arial,sans-serif;cursor:pointer;min-height:44px}
+.chk{display:none;gap:10px;align-items:center;margin-top:16px;font:600 15px Commissioner,Arial,sans-serif;cursor:pointer;min-height:44px}
 :lang(uk) .chk{display:inline-flex}
 .chk input{width:20px;height:20px;accent-color:var(--red);flex:none}
 h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:56px 0 24px;padding-top:28px;border-top:1px solid var(--line);font-weight:600;text-wrap:balance}
@@ -30,8 +30,8 @@ figure{margin:0;flex:var(--r) 1 0}
 .pic{display:block;width:100%;padding:clamp(6px,.8vw,10px);border:0;background:var(--mat);box-shadow:0 1px 2px #0003,0 8px 22px #0002;cursor:zoom-in;line-height:0}
 .pic img{width:100%;height:auto;display:block;background:var(--line)}
 figcaption{padding-top:12px;max-width:62ch}
-time{display:block;color:var(--red);font:600 14px/1.5 Manrope,Arial,sans-serif}
-em{font:600 12px/1 Manrope,Arial,sans-serif;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:4px 7px;display:none;width:fit-content;margin-bottom:6px}
+time{display:block;color:var(--red);font:600 14px/1.5 Commissioner,Arial,sans-serif}
+em{font:600 12px/1 Commissioner,Arial,sans-serif;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:4px 7px;display:none;width:fit-content;margin-bottom:6px}
 .ap :lang(uk) em,.ap em{display:block}
 .row.long{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:center}
 .row.long figure{display:contents}
@@ -41,7 +41,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 dialog{border:0;padding:0;background:#141210;color:#f3ecdf;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .top,.bot{padding:10px max(12px,2vw);display:flex;gap:10px;align-items:center;justify-content:space-between}
-dialog button{height:44px;padding:0 16px;border:1px solid #6d6458;border-radius:10px;background:none;color:#f3ecdf;cursor:pointer}
+dialog button{height:44px;padding:0 16px;border:1px solid #6d6458;border-radius:3px;background:none;color:#f3ecdf;cursor:pointer}
 dialog button[aria-pressed=true]{background:#f3ecdf;color:#141210}
 .st{position:relative;min-height:0}
 .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -50,43 +50,53 @@ dialog button[aria-pressed=true]{background:#f3ecdf;color:#141210}
 .bot time{color:#f0998e;max-width:80ch;margin:auto}
 footer{color:var(--mut);padding-top:24px;padding-bottom:64px;font-size:16px;border-top:1px solid var(--line);margin-top:40px}
 @media(max-width:760px){body{font-size:18px}.row,.row.long,.row.long.v{display:block;margin:0}.row figure,.row.long figure,.row.one figure{display:block;width:auto;margin-bottom:34px}nav button{padding:0 12px}nav .f{display:none}nav .s{display:inline}select{flex:1}h2{margin:40px 0 20px}}
-.home{font:600 15px/1 Manrope,sans-serif;border-top:6px solid #b6382e;background:var(--bg)}
+.home{font:600 15px/1 Commissioner,sans-serif;border-top:6px solid #b6382e;background:var(--bg)}
 .home div{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:16px;padding-inline:max(5vw,16px)}
 .home a{color:inherit;text-decoration:none;padding:14px 0}.home nav{border:0;border-radius:0;gap:4px;overflow:visible}.home nav a{padding:14px 9px;color:var(--mut)}.home nav a.on{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style><style id="mh-css">:root{--mh:64px}
-.mh.mh{position:sticky;top:0;z-index:30;max-width:none;margin:0;padding:0;border:0;border-top:6px solid #b6382e;background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line);font:600 15px/1.2 Manrope,system-ui,sans-serif}
-.mh.mh .mw{display:flex;align-items:center;gap:20px;max-width:1240px;height:58px;margin:0 auto;padding:0 max(16px,3vw)}
-.mh.mh a{text-decoration:none;color:var(--mut);white-space:nowrap}
-.mh.mh .mb{margin-right:auto;padding:14px 0;color:var(--ink);font-weight:700;font-size:16px}
-.mh.mh nav{display:flex;flex-wrap:nowrap;align-items:center;gap:0 20px;width:auto;margin:0;padding:0;border:0;border-radius:0;overflow:visible;background:none;font-size:15px}
-.mh.mh nav a{display:flex;align-items:center;min-height:58px;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:none}
-.mh.mh a:hover{color:var(--ink)}
-.mh.mh nav a[aria-current=true],.mh.mh nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px var(--red)}
-.mh.mh .ml{display:flex;gap:2px}
-.mh.mh .ml a{display:flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;padding:0 6px;font-size:14px;border-radius:8px}
-.mh.mh .ml a[aria-current]{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.mh.mh .mm{display:none}
-.mh.mh a:focus-visible,.mh.mh .mm:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-@media(max-width:1000px){:root{--mh:62px}
-.mh.mh .mw{height:56px;gap:8px;padding:0 12px 0 16px}
-.mh.mh .mm{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:inherit;cursor:pointer}
-.mh.mh .mm i{width:16px;height:12px;border-block:2px solid;position:relative}.mh.mh .mm i:after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid}
-.mh.mh .mm[aria-expanded=true] i{height:0;border-bottom:0;rotate:45deg}.mh.mh .mm[aria-expanded=true] i:after{inset:-2px 0 auto;rotate:90deg}
-.mh.mh nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:4px 16px 16px;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 18px 30px #0003;max-height:calc(100dvh - var(--mh));overflow:auto}
-.mh.mh.open nav{display:flex}
-.mh.mh nav a{min-height:54px;font:600 20px/1.2 Literata,Georgia,serif;color:var(--ink);border-bottom:1px solid var(--line)}
-.mh.mh nav a:last-child{border-bottom:0}
-.mh.mh nav a[aria-current=true],.mh.mh nav a[aria-current=page]{color:var(--red);box-shadow:none}}
-@media(max-width:374px){.mh.mh .mw{padding:0 8px 0 10px;gap:4px}.mh.mh .mb{font-size:14px}.mh.mh .ml{gap:0}.mh.mh .ml a{min-width:34px;padding:0 3px;font-size:13px}.mh.mh .mm{padding:0 9px;gap:6px;font-size:14px}}
-@media print{.mh.mh{display:none}}
-html{scroll-padding-top:calc(var(--mh) + 64px)}.eras,.bar{top:var(--mh)!important}</style><!--seo--><link rel="canonical" href="https://lunareka-ux.github.io/donchenko/album-nl.html"><meta name="description" content="Familiefoto’s vanaf de jaren 1890 bij de memoires van A. B. Dontsjenko, met zijn eigen toelichting."><link rel="alternate" hreflang="uk" href="https://lunareka-ux.github.io/donchenko/album-uk.html"><link rel="alternate" hreflang="ru" href="https://lunareka-ux.github.io/donchenko/album-ru.html"><link rel="alternate" hreflang="nl" href="https://lunareka-ux.github.io/donchenko/album-nl.html"><link rel="alternate" hreflang="x-default" href="https://lunareka-ux.github.io/donchenko/album-uk.html"><meta property="og:type" content="article"><meta property="og:site_name" content="A. B. Dontsjenko"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="Fotoalbum — A. B. Dontsjenko"><meta property="og:description" content="Familiefoto’s vanaf de jaren 1890 bij de memoires van A. B. Dontsjenko, met zijn eigen toelichting."><meta property="og:url" content="https://lunareka-ux.github.io/donchenko/album-nl.html"><meta property="og:image" content="https://lunareka-ux.github.io/donchenko/img/seo/og-nl.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/seo/icon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="img/seo/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/seo/icon-180.png"><!--/seo--></head><body>
-<div role="banner" class="mh"><div class="mw"><a class="mb" href="nl.html">A. B. Dontsjenko</a><nav id="mn" aria-label="Onderdelen"><a href="nl.html" data-s="top">Home</a><a href="nl.html#books" data-s="books">Boeken</a><a href="time-nl.html" data-s="time">Tijd en leven</a><a href="rid-nl.html" data-s="rid">Onze voorouders</a><a href="album-nl.html" data-s="album" aria-current="page">Fotoalbum</a><a href="slovnyk-nl.html" data-s="gloss">Woordenlijst</a></nav><div class="ml" id="lg" role="group" aria-label="Taal"><a href="album-uk.html" lang="uk">УКР</a><a href="album-ru.html" lang="ru">РУС</a><a href="album-nl.html" lang="nl" aria-current="page">NL</a></div><button class="mm" type="button" aria-expanded="false" aria-controls="mn"><i></i>Menu</button></div></div><script id="mh-js">(function(){var h=document.querySelector('.mh'),b=h.querySelector('.mm');function s(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
-b.onclick=function(){s(!h.classList.contains('open'))};h.querySelector('nav').addEventListener('click',function(){s(false)});
-document.addEventListener('click',function(e){if(!h.contains(e.target))s(false)});addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){s(false);b.focus()}});addEventListener('pageshow',function(){s(false)})})()</script>
-<div class="bar"><div><select id="go" aria-label="Розділ"></select></div></div>
-<header><h1 id="t"></h1><p id="s"></p><p id="s2"></p></header>
-<main id="m"></main><footer id="f"></footer>
+</style><style>.hx::before{background:linear-gradient(90deg,rgb(var(--v)/.9) 0,rgb(var(--v)/.84) 44%,rgb(var(--v)/0) calc(100% - var(--pw) + 9vw))!important}@media(max-width:760px),(max-width:1100px) and (orientation:portrait){.hx::before{background:linear-gradient(transparent 30svh,rgb(var(--v)/.9) 46svh)!important}}</style><style id="skin">
+.nb{position:fixed;z-index:50;inset:0 0 auto;height:72px;display:flex;align-items:center;padding:0 calc(clamp(20px,5vw,88px) - 14px);background:rgb(250 249 247/.8);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);color:#1f2530;font:500 19px/1.2 Commissioner,"Segoe UI",sans-serif}
+.nb a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:inherit;text-decoration:none}.nb .nm{font:500 22px/1 Literata,Georgia,serif}.nb nav{display:flex;margin-left:auto;border:0;border-radius:0;overflow:visible}
+.nb nav a,.nl a{background:linear-gradient(currentColor,currentColor) 50% calc(50% + 16px)/0 2px no-repeat;transition:background-size .3s}.nb svg{display:none}
+.nl{display:flex;margin-left:24px}.nl a{padding:0 10px;font-size:17px;font-weight:400}.nb nav [aria-current]{background-size:calc(100% - 28px) 2px}.nl [aria-current]{background-size:calc(100% - 20px) 2px}.nl.up{display:none}
+@media(hover:hover){.nb nav a:hover{background-size:calc(100% - 28px) 2px}}
+@media(max-width:1120px) and (min-width:761px) and (orientation:landscape){.nb .nm{display:none}.nb nav{margin-left:0}.nb .nl{margin-left:auto}.nb a{padding:0 10px;font-size:17px}}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){
+.nb{inset:auto 0 0;height:auto;padding:0 0 env(safe-area-inset-bottom);background:rgb(250 249 247/.9)}.nb .nm,.nb .nl{display:none}
+.nb nav{display:grid;grid-template-columns:repeat(5,1fr);width:100%;margin:0}.nb nav a{flex-direction:column;justify-content:center;gap:3px;min-height:68px;padding:0;font-size:15.5px;background:none!important}.nb nav a[aria-current]{font-weight:600}
+.nb svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nb nav a[aria-current] svg{fill:rgb(31 37 48/.16)}
+.nl.up{display:flex;position:absolute;z-index:5;inset:0 0 auto;margin:0;justify-content:space-between;padding:2px 10px;color:#1f2530;font:400 18px/1.2 Commissioner,sans-serif;background:rgb(250 249 247/.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.nl.up a{display:flex;align-items:center;min-height:48px;font-size:18px;color:inherit;text-decoration:none}}
+
+:root{color-scheme:light!important;--mh:72px;--bg:#f4f4f1;--ink:#1f2530;--mut:#4b5360;--card:#fff;--mat:#fff;--line:#cfd2d2;--red:#3d4668}
+body{font-size:19px;padding-top:0}h1,h2,h3{font-weight:500!important;letter-spacing:-.012em}h1{font-size:clamp(44px,4.9vw,86px)!important;line-height:1.06}
+html{scroll-padding-top:calc(var(--mh) + 76px)}.eras,.bar{top:var(--mh)!important}
+.eras{background:rgb(250 249 247/.9);border:0}.eras a{font-size:17px;padding:19px 14px 16px}.eras a.on{border-color:var(--ink)}
+.bar{background:rgb(250 249 247/.92);border:0}.bar select{height:52px;font-size:18px;background:#fff;color:var(--ink);border-color:#9aa1a8}
+figcaption,.src,.age,footer,.tag,.sure{font-size:16px!important}figcaption small{font-size:14.5px!important}time{font-size:17px!important}.wor,.side,.kin dd,.gl article p{font-size:18px!important}
+.read,.who a{font-size:18px!important;font-weight:600!important}h3 span:first-child,.yr{font-weight:500!important}
+.f:not(.draw) button{rotate:none!important}figure button,.pic{box-shadow:0 10px 26px -14px rgb(20 28 40/.5)!important;background:#fff!important}.f.draw button,.g.draw button,.gl figure button{background:#ecebe4!important;box-shadow:none!important}.g button{box-shadow:none!important}
+.go a,.more a{background:var(--red)!important;color:#fff!important;box-shadow:none!important;font-size:19px!important;font-weight:500!important;min-height:56px;display:inline-flex!important;align-items:center;padding:0 26px!important}.go a+a{background:none!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.hx{position:relative;isolation:isolate;overflow:clip;max-width:none!important;margin:0!important;padding:calc(var(--mh) + 5vh) clamp(20px,5vw,88px) 5vh!important;min-height:min(78svh,820px);display:grid!important;align-items:center;text-align:left;background:var(--w) 0 50%/100% 100%;--pw:max(46vw,min(54svh,50vw))}
+.hx::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgb(var(--v)/.74) 0,rgb(var(--v)/.62) 40%,rgb(var(--v)/0) calc(100% - var(--pw) + 4vw))}
+.hx .hp{position:absolute!important;z-index:-1;top:0;right:0;width:var(--pw)!important;max-width:none!important;height:100%;margin:0!important;mask:linear-gradient(90deg,transparent,#000 16%);-webkit-mask:linear-gradient(90deg,transparent,#000 16%)}
+.hx .hp img{width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);filter:none;mask:none!important;-webkit-mask:none!important;position:static}
+.hx .hp button{display:block;width:100%;height:100%;padding:0;border:0;background:none!important;box-shadow:none!important;cursor:zoom-in}.hx .cp{font:400 16px/1.4 Commissioner,sans-serif;color:var(--mut);margin-top:26px!important}
+.hx .ht{max-width:calc(100vw - var(--pw) - clamp(20px,5vw,88px) - 2vw)}.hx .ht p{max-width:30em;margin:18px 0 0;font-size:clamp(20px,1.4vw,26px);line-height:1.5;color:var(--ink);text-wrap:wrap}.hx h1{margin:0;text-align:left}
+.era[data-e="1759"]{--e:#e6eadd}.era[data-e="1907"]{--e:#ece9e0}.era[data-e="1941"]{--e:#dfdfe8}.era[data-e="1948"]{--e:#e9ebf0}.era[data-e="1960"]{--e:#e0e7ed}.era[data-e="1975"]{--e:#dcebf2}.era[data-e="1991"]{--e:#ebeedb}
+.gens{--e:#f4f4f1}.names,.short{--e:#e4e6ee}.two{--e:#e9ecdf}
+.rec,.sure{background:#fff}.names li{border-top-width:2px}
+.era .bn{height:min(56vh,560px);margin:calc(-1*clamp(48px,7vw,96px)) 0 28px;mask:linear-gradient(#000 62%,transparent);-webkit-mask:linear-gradient(#000 62%,transparent)}.era .bn img{width:100%;height:100%;object-fit:cover;object-position:var(--p)}
+dialog button{border-radius:3px!important}footer{background:#e4e6e2;border:0;margin-top:0}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){:root{--mh:0px}body{font-size:19px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.hx{display:block!important;min-height:0;padding:0 20px 30px!important}.hx::before{background:linear-gradient(transparent 30svh,rgb(var(--v)/.8) 46svh)}.hx .hp{position:relative!important;width:calc(100% + 40px)!important;height:46svh;margin:0 -20px!important;mask:linear-gradient(0deg,transparent,#000 14%);-webkit-mask:linear-gradient(0deg,transparent,#000 14%)}
+.hx .ht{max-width:none}.hx .ht p{font-size:19px;margin-top:12px}h1{font-size:clamp(36px,10.4vw,60px)!important}.era .bn{height:38svh}.go a{width:100%;justify-content:center}}
+@media(max-width:760px),(max-width:1100px) and (orientation:portrait){.hx .hp img{object-position:var(--pm,var(--p,50% 50%))}}
+@media(prefers-reduced-transparency:reduce){.nb,.nl.up{background:#faf9f7;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(min-width:1121px) and (max-width:1500px){.nb nav a{padding:0 10px;font-size:18px}.nb .nl{margin-left:12px}.nl a{padding:0 7px}}</style><!--seo--><link rel="canonical" href="https://lunareka-ux.github.io/donchenko/album-nl.html"><meta name="description" content="Familiefoto’s vanaf de jaren 1890 bij de memoires van A. B. Dontsjenko, met zijn eigen toelichting."><link rel="alternate" hreflang="uk" href="https://lunareka-ux.github.io/donchenko/album-uk.html"><link rel="alternate" hreflang="ru" href="https://lunareka-ux.github.io/donchenko/album-ru.html"><link rel="alternate" hreflang="nl" href="https://lunareka-ux.github.io/donchenko/album-nl.html"><link rel="alternate" hreflang="x-default" href="https://lunareka-ux.github.io/donchenko/album-uk.html"><meta property="og:type" content="article"><meta property="og:site_name" content="A. B. Dontsjenko"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="Fotoalbum — A. B. Dontsjenko"><meta property="og:description" content="Familiefoto’s vanaf de jaren 1890 bij de memoires van A. B. Dontsjenko, met zijn eigen toelichting."><meta property="og:url" content="https://lunareka-ux.github.io/donchenko/album-nl.html"><meta property="og:image" content="https://lunareka-ux.github.io/donchenko/img/seo/og-nl.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/seo/icon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="img/seo/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/seo/icon-180.png"><!--/seo--></head><body>
+<div role="banner" class="nb"><a class="nm" href="nl.html">A. B. Dontsjenko</a><nav aria-label="Onderdelen"><a href="nl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M12 7c-2-2-5-3-10-3v14c5 0 8 1 10 3 2-2 5-3 10-3V4c-5 0-8 1-10 3z"/></svg><span data-s="Boeken">Boeken</span></a><a href="album-nl.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 5M15.500 8.500h.01"/></svg><span data-s="Foto’s">Foto’s</span></a><a href="rid-nl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.500a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-3.800"/></svg><span data-s="Familie">Onze voorouders</span></a><a href="time-nl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"/></svg><span data-s="Tijd">Tijd en leven</span></a><a href="slovnyk-nl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M9.500 13L12 7l2.500 6M10.400 11h3.200"/></svg><span data-s="Woorden">Woordenlijst</span></a></nav><div id=lg class="nl" role="group" aria-label="Taal"><a href="album-uk.html" lang="uk">Українська</a><a href="album-ru.html" lang="ru">Русский</a><a href="album-nl.html" lang="nl" aria-current=page>Nederlands</a></div></div><script>if(matchMedia("(max-width:760px),(max-width:1100px) and (orientation:portrait)").matches)document.querySelectorAll("nav [data-s]").forEach(e=>e.textContent=e.dataset.s)</script>
+
+<header class="hx" style="--w:url(img/home/wv-album.webp);--v:242 242 240;--p:62% 30%"><div class="nl up" role="group" aria-label="Taal"><a href="album-uk.html" lang="uk">Українська</a><a href="album-ru.html" lang="ru">Русский</a><a href="album-nl.html" lang="nl" aria-current=page>Nederlands</a></div><div class="hp"><img src="img/home/v-photo.webp" alt=""></div><div class="ht"><h1 id="t"></h1><p id="s"></p><p id="s2"></p></div></header>
+<div class="bar"><div><select id="go" aria-label="Розділ"></select></div></div><main id="m"></main><footer id="f"></footer>
 <dialog id="d"><div class="top"><span><button id="pv" aria-label="‹">‹</button> <button id="nx" aria-label="›">›</button></span><button id="bf" aria-pressed="false"></button><button id="dc"></button></div><div class="st"><img id="di" alt=""></div><div class="bot"><time id="dt"></time><p id="dp"></p></div></dialog>
 <script>
 {
