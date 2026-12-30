@@ -34,6 +34,7 @@ h1,h2{font-family:var(--head);font-weight:400;text-wrap:balance;letter-spacing:-
 @media(hover:hover){.go:hover{filter:brightness(1.25)}.bar nav a:hover{background-size:calc(100% - 28px) 2px}.lang a:hover{background-size:calc(100% - 20px) 2px}}
 
 .pic .alive{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.nb1{white-space:nowrap}
+html.paged{scroll-snap-type:none!important}.sc{scroll-snap-stop:always}
 .go.resume{flex-direction:column;align-items:flex-start;gap:3px;padding:14px 34px 15px 26px;white-space:normal;line-height:1.25;max-width:26em}.go.resume span{font-size:18px;font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.t .done{font-weight:600;margin-top:24px}
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){.t .two:has(.resume){flex-wrap:wrap;gap:10px}.t .go.resume{flex:1 0 100%;padding:10px 18px}.go.resume span{font-size:17px;-webkit-line-clamp:1}.t .go.alt{min-height:50px}}
@@ -98,6 +99,43 @@ var d=J('k365r_done_'+L)||[];if(!d.length)return;var i=O.indexOf(+J('k365r_fin_'
 for(var k=1;k<=O.length;k++){var n=O[(i+k)%O.length];if(d.indexOf(n)<0){card('chytaty-'+L+'-'+n+'.html',C.next,C.T[n]);return}}
 box.before(el('p',C.all,'done'));box.textContent='';[['album-',C.album],['time-',C.time]].forEach(function(y){var l=el('a',y[1],'go');l.href=y[0]+L+'.html';box.append(l)})}catch(e){}}
 u();addEventListener('pageshow',function(e){if(e.persisted){u();dispatchEvent(new Event('resize'))}})})()
+</script>
+<script>/* Комп'ютер: один рух коліщатком чи тачпадом або одна стрілка = рівно один екран. На телефоні гортання звичайне. */
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),on=matchMedia('(hover:hover) and (pointer:fine) and (min-width:761px)'),tall=matchMedia('(max-width:1100px) and (orientation:portrait)'),root=document.documentElement;
+const active=()=>on.matches&&!tall.matches,maxY=()=>root.scrollHeight-innerHeight;
+/* місця зупинок: верх кожного екрана і низ сторінки; у вищих за вікно місцях є проміжна зупинка */
+const stops=()=>{const m=maxY(),a=[...document.querySelectorAll('.sc,.me,.kin')].map(e=>Math.min(m,Math.round(e.getBoundingClientRect().top+scrollY)));a.push(m);
+ const r=[];a.forEach(y=>{const p=r.at(-1);if(p===undefined){r.push(y);return}if(y-p>innerHeight+4)r.push(y-innerHeight*Math.floor((y-p-1)/innerHeight));if(y-r.at(-1)>innerHeight*.2)r.push(y);else if(y===m&&y>r.at(-1))r[r.length-1]=y});return r};
+const near=(s,y)=>s.reduce((b,v,i)=>Math.abs(v-y)<Math.abs(s[b]-y)?i:b,0);
+let raf=0,goal=null,end=0;
+const go=y=>{cancelAnimationFrame(raf);const a=scrollY,d=y-a;goal=y;if(calm.matches||Math.abs(d)<2){scrollTo(0,y);goal=null;end=performance.now();return}
+ const T=Math.min(1100,620+Math.abs(d)/innerHeight*80);let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;scrollTo(0,a+d*e);if(k<1)raf=requestAnimationFrame(f);else{scrollTo(0,y);goal=null;end=performance.now()}};raf=requestAnimationFrame(f)};
+const move=d=>{const s=stops(),y=goal??scrollY,n=d>0?s.find(v=>v>y+4):s.findLast(v=>v<y-4);if(n!==undefined)go(n)};
+/* тачпад після руху ще довго «докочується»: цей хвіст не рахуємо новим рухом */
+let last=0,peak=0,dir=0,avg=0;
+addEventListener('wheel',e=>{if(!active()||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
+ const now=performance.now(),v=Math.abs(e.deltaY)*(e.deltaMode?33:1),d=Math.sign(e.deltaY);if(!d)return;
+ const pause=e.timeStamp-last,gap=pause>400||pause>160&&v>=4&&v>=avg,turn=d!==dir,rise=v>avg*1.7+8,held=now-end>320&&v>=peak*.6;last=e.timeStamp;
+ if(gap||turn){peak=0;avg=v}
+ const busy=goal!==null||now-end<90;
+ if(!busy&&(gap||turn||rise||held)){peak=v;avg=v;dir=d;move(d);return}
+ peak=Math.max(peak,v);avg=avg*.6+v*.4;if(busy&&!turn)dir=d},{passive:false});
+addEventListener('keydown',e=>{if(!active()||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
+ const k=e.key,sp=k===' ';if(sp&&e.target.tagName==='BUTTON')return;
+ if(k==='Home'||k==='End'){e.preventDefault();go(k==='Home'?0:maxY());return}
+ const d=k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||sp&&!e.shiftKey?1:k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||sp?-1:0;
+ if(!d)return;e.preventDefault();if(e.repeat&&(goal!==null||performance.now()-end<250))return;move(d)});
+addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||!active()||e.defaultPrevented)return;const t=document.getElementById(a.hash.slice(1));if(!t)return;e.preventDefault();go(Math.min(maxY(),Math.round(t.getBoundingClientRect().top+scrollY)))});
+/* повзунок прокрутки чи зміна розміру вікна: стати рівно на найближчий екран */
+let tm,drag=false;const settle=()=>{if(!active()||goal!==null||drag)return;const s=stops(),y=s[near(s,scrollY)];if(Math.abs(y-scrollY)>1)go(y)};
+addEventListener('scroll',()=>{clearTimeout(tm);if(goal===null)tm=setTimeout(settle,260)},{passive:true});
+addEventListener('mousedown',()=>drag=true);addEventListener('mouseup',()=>{drag=false;clearTimeout(tm);tm=setTimeout(settle,260)});
+let idx=0;addEventListener('scroll',()=>{if(goal===null)return;idx=near(stops(),goal)},{passive:true});
+addEventListener('resize',()=>{if(!active())return;cancelAnimationFrame(raf);goal=null;clearTimeout(tm);const s=stops();scrollTo(0,s[Math.min(idx,s.length-1)])});
+const mode=()=>root.classList.toggle('paged',active());mode();on.addEventListener('change',mode);tall.addEventListener('change',mode);
+addEventListener('load',()=>{idx=near(stops(),scrollY)});
+})()
 </script>
 <script>window.MASKS={"3": {"m": 1, "t": 1}, "4": {"m": 1, "t": 1}, "5": {"m": 1}, "6": {"m": 1, "t": 1}};/* Тихе життя картин: дим, вода, листя, хмари, сніг за вікном. Малюнок лишається на місці, оживають лише позначені масками місця. */
 const LIVE=(()=>{
