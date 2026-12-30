@@ -134,4 +134,4 @@ function sync(){const s=[...document.querySelectorAll('section')].findLast(s=>s.
 let tk;addEventListener('scroll',()=>{clearTimeout(tk);tk=setTimeout(sync,120)},{passive:true});
 draw();if(/^#s\d+$/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView();sync();
 }
-</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script></body></html>
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script><script src="slova-ru.js" defer></script></body></html>
