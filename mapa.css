@@ -1,0 +1,26 @@
+.mapa{display:block;width:100%;background:#fff;padding:clamp(6px,.8vw,10px);box-shadow:0 10px 26px -14px rgb(20 28 40/.5)}
+.mapa .mw{position:relative;height:min(78svh,680px);background:#f4efe1;overflow:hidden}
+.mapa .mm{position:absolute;inset:0;z-index:0;background:#f4efe1;font:500 15px/1.2 Commissioner,"Segoe UI",sans-serif}
+.mapa .mt{position:absolute;z-index:2;top:10px;left:10px;display:flex;border-radius:3px;overflow:hidden;background:#fff;box-shadow:0 1px 5px #1f253055}
+.mapa button{font:500 17px/1 Commissioner,"Segoe UI",sans-serif;border:0;min-height:48px;padding:0 16px;background:#fff;color:#1f2530;cursor:pointer;border-radius:0}
+.mapa .mt button[aria-pressed=true]{background:#3d4668!important;color:#fff!important}
+.mapa .mb{position:absolute;z-index:2;left:10px;bottom:30px;border-radius:3px;box-shadow:0 1px 5px #1f253055}
+figure .mapa button{box-shadow:none!important}.mapa .mm img.leaflet-tile{width:512.7px!important;height:512.7px!important;mix-blend-mode:normal}
+.mapa button:focus-visible{outline:3px solid #b6382e;outline-offset:-3px}
+.mapa .mm .leaflet-bar{border:0;box-shadow:0 1px 5px #1f253055}.mapa .mm .leaflet-bar a{width:48px;height:48px;line-height:46px;font-size:26px;color:#1f2530}
+.mapa .leaflet-control-attribution{font-size:12px;line-height:1.5;color:#4b5360;background:#ffffffd9}
+.vl{width:0!important;height:0!important}.vl span{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);color:#3c4149;text-shadow:0 0 3px #fbf7ec,0 0 3px #fbf7ec,0 0 3px #fbf7ec,0 0 5px #fbf7ec}
+.vl.t span{font-size:18px;font-weight:600;color:#1f2530}
+.vl.h{visibility:hidden}
+.vl.k{cursor:pointer}.vl.k i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:#b6382e;border:3px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px #0007}
+.vl.k span{left:15px;transform:translateY(-50%);font-size:18px;font-weight:600;color:#1f2530;background:#fff;padding:10px 12px;border-radius:3px;box-shadow:0 1px 5px #1f253055;text-shadow:none}
+.vl:focus-visible{outline:0}.vl.k:focus-visible span{outline:3px solid #3d4668}
+.sat .vl:not(.k) span{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
+.mapa .leaflet-popup-content-wrapper{border-radius:3px}.mapa .leaflet-popup-content{margin:16px 34px 16px 18px;font:400 17px/1.45 Commissioner,"Segoe UI",sans-serif;color:#1f2530}
+.mapa .leaflet-popup-content b{display:block;font:500 21px/1.2 Literata,Georgia,serif;margin-bottom:6px}
+.mapa .leaflet-popup-close-button{width:44px!important;height:44px!important;font-size:26px!important;line-height:44px!important}
+.mo{margin-top:10px;font:400 17px/1.45 Commissioner,sans-serif}.mo a{color:#3d4668;display:inline-block;padding:10px 0;margin-right:22px;text-underline-offset:4px}
+#mapd{padding:0;background:#f4efe1}#mapd[open]{display:block}#mapd .mapa{height:100%;padding:0}#mapd .mw{height:100%}
+#mapd .mt{top:calc(10px + env(safe-area-inset-top))}#mapd .mb{bottom:calc(34px + env(safe-area-inset-bottom))}#mapd button{color:#1f2530;background:#fff;border:0;height:auto}#mapd .mt button[aria-pressed=true]{background:#3d4668!important;color:#fff!important}
+#mapd .leaflet-top{top:env(safe-area-inset-top)}#mapd .leaflet-bottom{bottom:env(safe-area-inset-bottom)}
+@media(max-width:760px){.mapa .mw{height:min(66svh,520px)}}
